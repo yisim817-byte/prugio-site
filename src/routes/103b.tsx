@@ -4,10 +4,11 @@ import { PROJECT_PHONE_DISPLAY } from "@/data/content";
 import { SEO_ORIGIN } from "@/data/seo";
 import { B103Notice, B103_FAQ, B103_H1 } from "@/components/b103-notice";
 
+import { B103Now } from "@/components/b103-now";
 // 작업지시서 17 (2026-11-13): 103㎡B 선착순 공급 참여의향서 접수 안내. 주소는 7개 도메인 공통 /103b.
-const TITLE = `${B103_H1} | 11.17부터 견본주택 접수`;
+const TITLE = "청라 아크원 푸르지오 103㎡B 계약 안내 | 지금 계약 가능";
 const DESCRIPTION =
-  "청라 아크원 푸르지오 103㎡B 선착순 공급 참여의향서는 2026.11.17(화)부터 견본주택에서 신청자 본인이 신분증 원본으로 접수합니다. 대리접수 불가 · 1인 1건. 11.28(토) 진행 예정.";
+  "청라 아크원 푸르지오 103㎡B는 지금 계약할 수 있습니다. 공급금액 10억 8,880만~11억 6,340만원(입주자모집공고 기준), 201·202·203동 1호 124세대. 계약 가능한 동·호는 모델하우스 방문 상담 때 안내합니다. 온라인 방문예약 또는 1533-9014.";
 const URL = `${SEO_ORIGIN}/103b`;
 
 export const Route = createFileRoute("/103b")({
@@ -55,6 +56,8 @@ function Page() {
   return (
     <Shell>
       <div className="b103-shell">
+        {/* 작업지시서 35: 지금 안내. 아래 11.28 참여의향서 안내는 지난 안내로 그대로 둔다 */}
+        <B103Now />
         <B103Notice phone={PROJECT_PHONE_DISPLAY} plansHref="/plans" contactHref="/contact" visitHref="/visit" />
       </div>
     </Shell>

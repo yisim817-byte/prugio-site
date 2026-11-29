@@ -1,0 +1,19 @@
+{
+ "at": "2026-11-29T05:23:41.776Z",
+ "site": "S2",
+ "edits": [
+  "src/routes/103b.tsx: /103b 제목",
+  "src/routes/103b.tsx: /103b 설명",
+  "src/routes/103b.tsx: /103b 지금 안내 넣기",
+  "src/routes/103b.tsx: import B103Now",
+  "src/components/notice-sections.tsx: 견본주택 주소 글자 1곳 → 「오시는길 약도 참고」",
+  "src/components/VisitReservationPopupView.tsx: 견본주택 주소 글자 1곳 → 「오시는길 약도 참고」",
+  "src/data/visit-register.ts: 견본주택 주소 글자 1곳 → 「오시는길 약도 참고」",
+  "src/routes/event.tsx: 견본주택 주소 글자 1곳 → 「오시는길 약도 참고」",
+  "src/landing-v1/landing-v1.s2.html: 카드 lv1-cA → /visit",
+  "src/landing-v1/landing-v1.s2.html: 카드 lv1-cB → /visit",
+  "src/landing-v1/landing-v1.s2.html: 카드 lv1-cC → /visit",
+  "src/landing-v1/landing-v1.s2.html: 카드 lv1-cD → /visit",
+  "src/b103-now/b103-now.html · src/components/b103-now.tsx 새 파일"
+ ]
+}

@@ -41,7 +41,7 @@ function EventArticle() {
         <header className="oe-hero">
           <p className="oe-hero__eye">MODEL HOUSE</p>
           <h1>견본주택 안내</h1>
-          <p className="oe-hero__sub">별도 공지 시까지 운영 · 인천광역시 서해구 청라동 87-1 견본주택</p>
+          <p className="oe-hero__sub">별도 공지 시까지 운영 · 견본주택 위치는 오시는길 약도 참고</p>
           <div className="oe-hero__actions">
             <Link className="oe-btn oe-btn--gold" to="/visit">방문예약</Link>
             <a className="oe-btn oe-btn--line" href={PROJECT_PHONE_TEL}>전화로 방문예약 {PROJECT_PHONE_DISPLAY}</a>
