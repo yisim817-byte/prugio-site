@@ -9,6 +9,7 @@ import { PREREG_ONLINE } from "@/data/prereg-mode";
 import { trackFunnel } from "@/lib/funnel-client";
 import "./landing-redesign.css";
 
+import { LandingV1, LANDING_V1_HOME } from "@/components/landing-v1";
 type Product = "apt" | "officetel" | "commercial";
 const labels = { apt: "아파트", officetel: "오피스텔", commercial: "상가" };
 export const Arrow = () => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" /></svg>;
@@ -148,6 +149,8 @@ export function LandingPage() {
   const [product, setProduct] = useState<Product | null>(null);
   const register = (next: Product | null = null) => { setProduct(next); setOpen(true); };
   return <><div className="rd" data-redesign-home><FunnelBeacon /><a className="rd-skip" href="#main">본문으로 바로가기</a><Header register={() => register()} /><main id="main"><Hero register={() => register()} />
+    {/* 작업지시서 33: 랜딩 v1. 기존 구간은 LANDING_V1_HOME 이 false 일 때만 */}
+    {LANDING_V1_HOME ? <LandingV1 /> : (<>
     <section className="rd-location rd-section" id="location" aria-labelledby="rd-location-title"><div className="rd-container"><div className="rd-section-top"><p className="rd-kicker">01 / THE ADDRESS</p><span>청라국제도시 · M5블록</span></div><div className="rd-location-grid"><div><h2 id="rd-location-title">입지는 청라,<br /><em>일상은 더 넓게.</em></h2><p className="rd-lead">살 곳을 고를 때,<br />집 밖의 하루까지 함께 생각합니다.</p><p>청라동 86-1번지. 교통과 생활 인프라를 함께 살펴보는 청라 아크원 푸르지오의 자리입니다.</p><a className="rd-text-link" href="/contact">현장·견본주택 위치 확인<Arrow /></a></div><div className="rd-address-panel"><span className="rd-address-code" aria-hidden="true">M<span>5</span></span><p className="rd-address-name">청라국제도시<br />주상복합용지</p><div className="rd-address-rule" /><p>인천광역시 서해구<br />청라동 86-1번지</p><a href="https://naver.me/xSBYFSR0" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기 ↗</a></div></div>
       <div className="rd-location-lines"><div><span>생활</span><h3>코스트코 청라 · 하나드림타운</h3><p>주변 생활·업무 인프라를 함께 확인하세요.</p></div><div><span>예정</span><h3>돔구장·스타필드 청라 · 서울아산청라병원</h3><p>예정 사업이며 추진 과정에서 변경될 수 있습니다.</p></div><div><span>교통</span><h3>서울 7호선 청라연장선 — 건설 중 · 개통시기 미정</h3></div></div><div className="rd-section-end"><p>교통·개발계획은 관계기관 사정으로 변경·지연·취소될 수 있습니다.</p><button className="rd-text-link" onClick={() => register()}>입지 상담 등록<Arrow /></button></div></div></section>
     <section className="rd-space" aria-labelledby="rd-space-title"><figure><picture><source media="(max-width:760px)" srcSet="/redesign/coastal-lounge-768.webp" /><img src="/redesign/coastal-lounge.webp" alt="아이보리 석재와 햇살, 먼 바다를 표현한 가상의 주거 라운지 연출 이미지" width="1536" height="1024" loading="lazy" decoding="async" /></picture><figcaption>AI 연출 이미지 · 실제 단지·조망·시설과 다릅니다.</figcaption></figure><div className="rd-space-copy"><p className="rd-kicker">A DIFFERENT EVERYDAY</p><h2 id="rd-space-title">나에게 맞는 공간,<br />그 안의 새로운 일상.</h2><p>오피스텔, 상가, 아파트.<br />목적에 맞는 상품부터 살펴보세요.</p><a href="#products" className="rd-text-link">상품 구성 살펴보기<Arrow /></a></div></section>
@@ -160,7 +163,8 @@ export function LandingPage() {
     <section className="rd-faq rd-section" id="faq" aria-labelledby="rd-faq-title"><div className="rd-container rd-faq-grid"><div><p className="rd-kicker">04 / GOOD TO KNOW</p><h2 id="rd-faq-title">궁금한 점부터,<br /><em>명확하게.</em></h2><p>계약 전 확인할 정보를 모았습니다.</p><button className="rd-text-link" onClick={() => register()}>더 궁금한 점 상담하기<Arrow /></button></div><div className="rd-faq-list">{LANDING_FAQS.map((item, i) => <details key={item.q}><summary><span>{String(i + 1).padStart(2, "0")}</span>{item.q}<b aria-hidden="true">+</b></summary><p>{item.a}</p></details>)}</div></div></section>
     <section className="rd-contact rd-section" id="consult" aria-labelledby="rd-consult-title"><div className="rd-container rd-contact-grid"><div><p className="rd-kicker">05 / YOUR NEXT STEP</p><h2 id="rd-consult-title">청라의 다음 일상,<br /><em>직접 확인하세요.</em></h2><p className="rd-lead">관심을 남겨주시면<br />궁금한 상품을 안내해 드립니다.</p><a className="rd-contact-phone" href={TEL}>{PHONE}<Arrow /></a><p>청라 아크원 푸르지오 상담 대표번호</p><dl className="rd-contact-address"><dt>견본주택</dt><dd><small>견본주택 방문은 사전 예약제입니다. 방문 전 반드시 대표번호로 전화 예약해 주세요.</small></dd></dl><a className="rd-text-link" href="/visit">방문고객등록<Arrow /></a></div><div className="rd-form-panel">{PREREG_ONLINE ? <><h3>사전고객등록</h3><p>상품 선택 후 이름·생년월일 앞 6자리·휴대전화를 입력해 주세요.</p><PreRegistrationForm /></> : <><h3>방문예약</h3><p>견본주택 방문예약은 전화로만 받습니다.</p><a className="rd-btn rd-btn-green rd-submit" href={TEL}>전화로 방문예약 {PHONE}<Phone /></a><p>전화로 방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p></>}</div></div></section>
     <aside className="rd-sources rd-container" aria-label="정보 출처와 유의사항"><p>정보 확인 기준일 · 2026.11.14</p><p>사업주체 공식 사업개요 기준</p><p>본 홈페이지에 사용된 CG 및 일러스트, 이미지 등은 소비자의 이해를 돕기 위한 것으로 실제와 다를 수 있습니다. 일부 영상과 연출 이미지는 AI로 제작되었습니다. 개발계획은 변경·지연·취소될 수 있으며 계약 전 주요 내용을 확인하시기 바랍니다.</p></aside>
-  </main><SiteMap /><Footer /><MobileBar register={() => register()} /><RegistrationDialog open={open} product={product} close={() => setOpen(false)} /></div></>;
+    </>)}
+  </main><SiteMap /><Footer />{LANDING_V1_HOME ? null : <MobileBar register={() => register()} />}<RegistrationDialog open={open} product={product} close={() => setOpen(false)} /></div></>;
 }
 
 export function RegisterPage() {

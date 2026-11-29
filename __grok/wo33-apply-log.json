@@ -1,0 +1,22 @@
+{
+ "site": "S2",
+ "variant": "s2",
+ "at": "2026-11-29T01:32:03.069Z",
+ "edits": [
+  "src/components/layout.tsx: import 추가",
+  "src/components/layout.tsx: 홈 FAQ JSON-LD 끄기(화면에 FAQ 없음)",
+  "src/data/seo.ts: \"/\" title·description",
+  "src/routes/index.tsx: import 추가",
+  "src/routes/index.tsx: 홈 head 에 랜딩 CSS",
+  "src/components/landing-redesign.tsx: import 추가",
+  "src/components/landing-redesign.tsx: 기존 구간 감싸기(시작)",
+  "src/components/landing-redesign.tsx: 기존 구간 감싸기(끝) · 랜딩에서는 사이트 하단바 대신 랜딩 하단바",
+  "src/components/landing-v1.tsx 새 파일",
+  "src/landing-v1/landing-v1.s2.html 새 파일",
+  "public/landing-v1/ 복사"
+ ],
+ "before": {
+  "title": "청라 아크원 푸르지오 사업개요 | 868세대·987실",
+  "description": "아파트 868세대·오피스텔 987실, 총 1,855세대·실 규모의 청라 아크원 푸르지오 사업개요. 시행 ㈜청라스마트시티, 시공 대우건설(주)."
+ }
+}
