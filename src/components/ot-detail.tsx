@@ -19,8 +19,8 @@ declare global {
 }
 
 export const OTD_BASE = "/ot/";
-export const OTD_CSS = `${OTD_BASE}otd.css?v=2`;
-const OTD_JS = `${OTD_BASE}otd.js?v=2`;
+export const OTD_CSS = `${OTD_BASE}otd.css?v=3`;
+const OTD_JS = `${OTD_BASE}otd.js?v=3`;
 
 let loading: Promise<OtdApi> | null = null;
 
