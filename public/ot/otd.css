@@ -23,6 +23,11 @@
 .otd *::before,
 .otd *::after { box-sizing: border-box; }
 .otd button { font: inherit; color: inherit; cursor: pointer; }
+/* 사이트 전역 em·i 서체(명조 등)가 위젯 안으로 들어오지 않게 */
+.otd em,
+.otd i,
+.otd b,
+.otd strong { font-family: inherit; }
 .otd :focus-visible { outline: 2px solid var(--otd-sand); outline-offset: 2px; }
 .otd .otd-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .otd .otd-loading,
