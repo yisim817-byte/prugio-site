@@ -22,6 +22,7 @@ import { Route as EventRouteImport } from './routes/event'
 import { Route as LocationRouteImport } from './routes/location'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as OfficetelRouteImport } from './routes/officetel'
 import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PremiumRouteImport } from './routes/premium'
@@ -98,6 +99,11 @@ const NewsRoute = NewsRouteImport.update({
   path: '/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OfficetelRoute = OfficetelRouteImport.update({
+  id: '/officetel',
+  path: '/officetel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OverviewRoute = OverviewRouteImport.update({
   id: '/overview',
   path: '/overview',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/location': typeof LocationRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
+  '/officetel': typeof OfficetelRoute
   '/overview': typeof OverviewRoute
   '/plans': typeof PlansRoute
   '/premium': typeof PremiumRoute
@@ -188,6 +195,7 @@ export interface FileRoutesByTo {
   '/location': typeof LocationRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
+  '/officetel': typeof OfficetelRoute
   '/overview': typeof OverviewRoute
   '/plans': typeof PlansRoute
   '/premium': typeof PremiumRoute
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/location': typeof LocationRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
+  '/officetel': typeof OfficetelRoute
   '/overview': typeof OverviewRoute
   '/plans': typeof PlansRoute
   '/premium': typeof PremiumRoute
@@ -241,6 +250,7 @@ export interface FileRouteTypes {
     | '/location'
     | '/login'
     | '/news'
+    | '/officetel'
     | '/overview'
     | '/plans'
     | '/premium'
@@ -266,6 +276,7 @@ export interface FileRouteTypes {
     | '/location'
     | '/login'
     | '/news'
+    | '/officetel'
     | '/overview'
     | '/plans'
     | '/premium'
@@ -291,6 +302,7 @@ export interface FileRouteTypes {
     | '/location'
     | '/login'
     | '/news'
+    | '/officetel'
     | '/overview'
     | '/plans'
     | '/premium'
@@ -317,6 +329,7 @@ export interface RootRouteChildren {
   LocationRoute: typeof LocationRoute
   LoginRoute: typeof LoginRoute
   NewsRoute: typeof NewsRoute
+  OfficetelRoute: typeof OfficetelRoute
   OverviewRoute: typeof OverviewRoute
   PlansRoute: typeof PlansRoute
   PremiumRoute: typeof PremiumRoute
@@ -421,6 +434,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/officetel': {
+      id: '/officetel'
+      path: '/officetel'
+      fullPath: '/officetel'
+      preLoaderRoute: typeof OfficetelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/overview': {
       id: '/overview'
       path: '/overview'
@@ -518,6 +538,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocationRoute: LocationRoute,
   LoginRoute: LoginRoute,
   NewsRoute: NewsRoute,
+  OfficetelRoute: OfficetelRoute,
   OverviewRoute: OverviewRoute,
   PlansRoute: PlansRoute,
   PremiumRoute: PremiumRoute,

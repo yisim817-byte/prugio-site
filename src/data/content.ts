@@ -47,6 +47,8 @@ export const NAV: NavItem[] = [
       { label: "일반공급 안내", href: "/docnormal" },
       { label: "103㎡B 선착순 안내", href: "/103b" },
       { label: "아파트 vs 오피스텔 비교", href: "/compare" },
+      // 오피스텔 상세(987실·8타입): 타입별 평면·층별 공급금액·납부일정·유상옵션. 상단 1단 메뉴는 폭이 꽉 차 하위 메뉴로 둔다.
+      { label: "오피스텔 공급금액·평면·옵션", href: "/officetel" },
     ],
   },
   {

@@ -6153,3 +6153,9 @@ body.prereg-lock { overflow: hidden; }
   .vr-band p { margin: 0; }
   .vr-gold { flex: none; }
 }
+
+/* 오피스텔 상세(/officetel) 하단 상담 영역 — 버튼은 기존 ak-btn, 번호는 PROJECT_PHONE_* 그대로 */
+.otd-cta-host { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+.otd-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 22px 20px; border-radius: 14px; background: #f6f3ee; border: 1px solid #e4ddd3; }
+.otd-cta__t { margin: 0; font-size: 16px; font-weight: 700; color: #1a1916; }
+.otd-cta__btns { display: flex; flex-wrap: wrap; gap: 10px; }
