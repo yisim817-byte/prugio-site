@@ -14,6 +14,7 @@ import { Route as R103bRouteImport } from './routes/103b'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BrandRouteImport } from './routes/brand'
 import { Route as ChangeinfoRouteImport } from './routes/changeinfo'
+import { Route as CommercialRouteImport } from './routes/commercial'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DocnormalRouteImport } from './routes/docnormal'
@@ -57,6 +58,11 @@ const BrandRoute = BrandRouteImport.update({
 const ChangeinfoRoute = ChangeinfoRouteImport.update({
   id: '/changeinfo',
   path: '/changeinfo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommercialRoute = CommercialRouteImport.update({
+  id: '/commercial',
+  path: '/commercial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompareRoute = CompareRouteImport.update({
@@ -161,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/brand': typeof BrandRoute
   '/changeinfo': typeof ChangeinfoRoute
+  '/commercial': typeof CommercialRoute
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/docnormal': typeof DocnormalRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/brand': typeof BrandRoute
   '/changeinfo': typeof ChangeinfoRoute
+  '/commercial': typeof CommercialRoute
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/docnormal': typeof DocnormalRoute
@@ -214,6 +222,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/brand': typeof BrandRoute
   '/changeinfo': typeof ChangeinfoRoute
+  '/commercial': typeof CommercialRoute
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/docnormal': typeof DocnormalRoute
@@ -242,6 +251,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/brand'
     | '/changeinfo'
+    | '/commercial'
     | '/compare'
     | '/contact'
     | '/docnormal'
@@ -268,6 +278,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/brand'
     | '/changeinfo'
+    | '/commercial'
     | '/compare'
     | '/contact'
     | '/docnormal'
@@ -294,6 +305,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/brand'
     | '/changeinfo'
+    | '/commercial'
     | '/compare'
     | '/contact'
     | '/docnormal'
@@ -321,6 +333,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   BrandRoute: typeof BrandRoute
   ChangeinfoRoute: typeof ChangeinfoRoute
+  CommercialRoute: typeof CommercialRoute
   CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
   DocnormalRoute: typeof DocnormalRoute
@@ -376,6 +389,13 @@ declare module '@tanstack/react-router' {
       path: '/changeinfo'
       fullPath: '/changeinfo'
       preLoaderRoute: typeof ChangeinfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/commercial': {
+      id: '/commercial'
+      path: '/commercial'
+      fullPath: '/commercial'
+      preLoaderRoute: typeof CommercialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare': {
@@ -530,6 +550,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   BrandRoute: BrandRoute,
   ChangeinfoRoute: ChangeinfoRoute,
+  CommercialRoute: CommercialRoute,
   CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
   DocnormalRoute: DocnormalRoute,

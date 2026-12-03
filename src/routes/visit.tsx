@@ -145,9 +145,9 @@ function PhoneVisit() {
                 <strong>아파트</strong>
                 <p>868세대 · 전용 84㎡·103㎡ · 103㎡B 선착순 안내</p>
               </a>
-              <a className="vr-card" href="#popup_soon_commercial" data-popup-soon="commercial" aria-haspopup="dialog">
+              <a className="vr-card" href="/commercial">
                 <strong>상업시설</strong>
-                <p>1~2층 근린생활시설 · 분양 예정</p>
+                <p>아크원 43 · 피크원 53개 점포 · 1~2층 근린생활시설</p>
               </a>
             </div>
             <p className="vr-more"><a href="/compare">아파트 vs 오피스텔 비교 보기 ›</a></p>

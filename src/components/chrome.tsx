@@ -41,9 +41,9 @@ export function Header() {
             </div>
           ))}
         </nav>
-        <a href="#popup_soon_commercial" className="ak-hd__commercial" data-popup-soon="commercial" aria-haspopup="dialog">
+        <Link to="/commercial" className="ak-hd__commercial">
           근린생활시설
-        </a>
+        </Link>
         <a href={PROJECT_PHONE_TEL} className="ak-hd__tel ak-num">
           {PROJECT_PHONE_DISPLAY}
         </a>
@@ -82,9 +82,9 @@ export function Header() {
             <Link to="/officetel" onClick={() => setOpen(false)}>
               오피스텔 공급금액·평면
             </Link>
-            <a href="#popup_soon_commercial" className="ak-hd__commercial" data-popup-soon="commercial" aria-haspopup="dialog" onClick={() => setOpen(false)}>
-              근린생활시설
-            </a>
+            <Link to="/commercial" className="ak-hd__commercial" onClick={() => setOpen(false)}>
+              근린생활시설 점포·분양가
+            </Link>
           </div>
         </div>
       ) : null}
