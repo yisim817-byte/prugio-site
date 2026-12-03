@@ -104,11 +104,10 @@ function VisitCard() {
   );
 }
 
-/** 홈 히어로 바로 아래: 공식 오피스텔·상업시설 안내 화면 2장을 구역으로 놓는다. */
+/** 홈 히어로 바로 아래: 상업시설 안내 화면. 오피스텔 'COMING SOON' 카드는 삭제했다(2026-12-03, 오피스텔은 상단 배너→상세 페이지). */
 export function OtFeature() {
   return (
-    <section id="officetel" className="otf" aria-label="오피스텔 · 상업시설 안내">
-      <SoonCard kind="officetel" headingId="otf-officetel-title" />
+    <section id="officetel" className="otf" aria-label="상업시설 안내">
       <div id="commercial">
         <SoonCard kind="commercial" headingId="otf-commercial-title" />
       </div>

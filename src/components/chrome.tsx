@@ -79,9 +79,9 @@ export function Header() {
                 </div>
               );
             })}
-            <a href="#popup_soon_officetel" data-popup-soon="officetel" aria-haspopup="dialog" onClick={() => setOpen(false)}>
-              오피스텔 오픈예정
-            </a>
+            <Link to="/officetel" onClick={() => setOpen(false)}>
+              오피스텔 공급금액·평면
+            </Link>
             <a href="#popup_soon_commercial" className="ak-hd__commercial" data-popup-soon="commercial" aria-haspopup="dialog" onClick={() => setOpen(false)}>
               근린생활시설
             </a>
