@@ -6,7 +6,10 @@ import { useEffect, useRef } from "react";
 
 type OtdInstance = { destroy: () => void };
 type OtdApi = {
-  mount: (el: HTMLElement, opts?: { base?: string; headerSelector?: string; stickyTop?: number }) => OtdInstance;
+  mount: (
+    el: HTMLElement,
+    opts?: { base?: string; headerSelector?: string; stickyTop?: number; hero?: boolean },
+  ) => OtdInstance;
 };
 
 declare global {
@@ -16,8 +19,8 @@ declare global {
 }
 
 export const OTD_BASE = "/ot/";
-export const OTD_CSS = `${OTD_BASE}otd.css?v=1`;
-const OTD_JS = `${OTD_BASE}otd.js?v=1`;
+export const OTD_CSS = `${OTD_BASE}otd.css?v=2`;
+const OTD_JS = `${OTD_BASE}otd.js?v=2`;
 
 let loading: Promise<OtdApi> | null = null;
 
@@ -25,7 +28,8 @@ function loadOtd(): Promise<OtdApi> {
   if (window.OTD) return Promise.resolve(window.OTD);
   if (loading) return loading;
   loading = new Promise<OtdApi>((resolve, reject) => {
-    if (!document.querySelector(`link[data-otd-css]`)) {
+    // 라우트 head 가 이미 넣은 stylesheet 가 있으면 다시 넣지 않는다.
+    if (!document.querySelector(`link[data-otd-css], link[href^="${OTD_BASE}otd.css"]`)) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
       link.href = OTD_CSS;
@@ -45,14 +49,15 @@ function loadOtd(): Promise<OtdApi> {
   return loading;
 }
 
-export function OtDetail({ headerSelector }: { headerSelector?: string }) {
+/** hero=false: 위젯 맨 위 일정 요약을 숨긴다(페이지에 이미 일정 표가 있을 때). */
+export function OtDetail({ headerSelector, hero = true }: { headerSelector?: string; hero?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let inst: OtdInstance | null = null;
     let cancelled = false;
     loadOtd()
       .then((api) => {
-        if (!cancelled && ref.current) inst = api.mount(ref.current, { base: OTD_BASE, headerSelector });
+        if (!cancelled && ref.current) inst = api.mount(ref.current, { base: OTD_BASE, headerSelector, hero });
       })
       .catch(() => {
         if (!cancelled && ref.current) {
@@ -63,6 +68,6 @@ export function OtDetail({ headerSelector }: { headerSelector?: string }) {
       cancelled = true;
       inst?.destroy();
     };
-  }, [headerSelector]);
+  }, [headerSelector, hero]);
   return <div ref={ref} className="otd-host" style={{ minHeight: 480 }} />;
 }

@@ -37,6 +37,7 @@
 .otd .otd-src { margin: 12px 0 0; color: var(--otd-muted); font-size: 12px; }
 .otd .otd-eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.24em; color: var(--otd-sand); font-weight: 700; }
 .otd .otd-sec { margin-top: 40px; }
+.otd .otd-sec--first { margin-top: 0; }
 
 /* 히어로 */
 .otd .otd-hero { padding: 28px 20px; background: var(--otd-soft); border: 1px solid var(--otd-line); border-radius: 14px; }

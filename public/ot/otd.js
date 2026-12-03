@@ -3,6 +3,7 @@
  * 7개 도메인 공용. 프레임워크 없이 동작하며, 데이터는 같은 폴더의 ot-data.json·ot-options.json 을 읽는다.
  * 사용: OTD.mount(element, { base: "/ot/", headerSelector: ".site-header" })  → { destroy() }
  *       headerSelector 를 주면 고정 헤더 높이만큼 타입 탭이 아래에 붙는다(stickyTop 숫자로 직접 줄 수도 있다).
+ *       hero: false 면 맨 위 일정 요약을 그리지 않는다(이미 일정 표가 있는 페이지용).
  * 상담 대표번호·tel 링크는 각 사이트가 기존 컴포넌트로 직접 그린다(위젯은 전화번호를 다루지 않는다).
  */
 (function () {
@@ -61,11 +62,26 @@
       }
       return +opts.stickyTop || 0;
     }
+    // 헤더 높이·위치는 상단 안내띠를 닫거나 스크롤 시 숨김 처리로 바뀔 수 있어 스크롤 때도 다시 잰다(rAF 1회).
+    var lastTop = -1;
+    var rafId = 0;
     function syncSticky() {
-      el.style.setProperty("--otd-sticky-top", headerOffset() + "px");
+      var t = headerOffset();
+      if (t !== lastTop) {
+        lastTop = t;
+        el.style.setProperty("--otd-sticky-top", t + "px");
+      }
+    }
+    function onScroll() {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(function () {
+        rafId = 0;
+        syncSticky();
+      });
     }
     syncSticky();
     window.addEventListener("resize", syncSticky);
+    window.addEventListener("scroll", onScroll, { passive: true });
     el.classList.add("otd");
     el.innerHTML = '<p class="otd-loading">오피스텔 공급금액·평면 정보를 불러오는 중입니다…</p>';
 
@@ -141,8 +157,10 @@
           );
         })
         .join("");
-      el.innerHTML =
-        '<section class="otd-hero" aria-labelledby="otd-h">' +
+      var hero =
+        opts.hero === false
+          ? ""
+          : '<section class="otd-hero" aria-labelledby="otd-h">' +
         '<p class="otd-eyebrow">OFFICETEL</p>' +
         '<h2 id="otd-h" class="otd-h2">청라 아크원 푸르지오 오피스텔</h2>' +
         '<p class="otd-lead">총 987실 · 8개 타입 · 전용 105㎡ · 121㎡ · 136㎡ (301·302·303동, 지상 2~49층)</p>' +
@@ -151,9 +169,11 @@
         '<li><b>당첨자 발표</b><span>12.11(금) 16:00 이후</span><em>한국부동산원 무작위 전산추첨</em></li>' +
         '<li><b>계약 체결</b><span>12.12(토)~13(일)</span><em>10:00~16:00 · 분양사업장</em></li>' +
         "</ol>" +
-        '<p class="otd-src">' + esc(D.source) + "</p>" +
-        "</section>" +
-        '<section class="otd-sec" aria-labelledby="otd-cards-h">' +
+            '<p class="otd-src">' + esc(D.source) + "</p>" +
+            "</section>";
+      el.innerHTML =
+        hero +
+        '<section class="otd-sec' + (opts.hero === false ? " otd-sec--first" : "") + '" aria-labelledby="otd-cards-h">' +
         '<h3 id="otd-cards-h" class="otd-h3">타입 한눈에 보기</h3>' +
         '<p class="otd-sub">공급금액은 부가세 포함 · 옵션 별도, 층·동별 최저~최고입니다. 카드를 누르면 해당 타입 상세로 이동합니다.</p>' +
         '<div class="otd-cards">' + cards + "</div>" +
@@ -554,6 +574,8 @@
         alive = false;
         closeZoom();
         window.removeEventListener("resize", syncSticky);
+        window.removeEventListener("scroll", onScroll);
+        if (rafId) window.cancelAnimationFrame(rafId);
         el.removeEventListener("click", onClick);
         el.removeEventListener("click", onOverlayClick);
         el.removeEventListener("keydown", onKey);
@@ -575,6 +597,7 @@
         base: n.getAttribute("data-otd-base") || "/ot/",
         headerSelector: n.getAttribute("data-otd-header") || null,
         stickyTop: +(n.getAttribute("data-otd-sticky") || 0),
+        hero: n.getAttribute("data-otd-hero") !== "off",
       });
     }
   }
