@@ -33,3 +33,5 @@
 .rd-header .rd-header-visit{display:inline-flex;background:transparent;border-color:#ffffff73;color:#fff}
 .rd-header .rd-header-visit:hover{border-color:#fff}
 @media(max-width:1100px){.rd-header .rd-header-visit{display:none}}
+/* ARK-1222-WEBFIX D6: 390px에서 9~10px 라벨 → 11px(색 · 글꼴 그대로) */
+@media(max-width:760px){.rd .rd-logo small,.rd .rd-kicker,.rd .rd-hero-bottom p,.rd .rd-video-toggle,.rd .rd-form-note{font-size:11px}}

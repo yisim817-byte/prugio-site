@@ -6159,3 +6159,6 @@ body.prereg-lock { overflow: hidden; }
 .otd-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 22px 20px; border-radius: 14px; background: #f6f3ee; border: 1px solid #e4ddd3; }
 .otd-cta__t { margin: 0; font-size: 16px; font-weight: 700; color: #1a1916; }
 .otd-cta__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ARK-1222-WEBFIX D2: 히어로 SCROLL 라벨 10px → 11px */
+.om .om-hero__scroll_label, .om--stage .om-hero__scroll_label { font-size: 11px; }
