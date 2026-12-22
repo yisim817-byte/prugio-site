@@ -6,10 +6,11 @@
        S3 푸르지오청라.site(1666-6799) → landing-v1.s3.html
    · 조각 HTML 은 서버에서 그대로 그려지고(검색 수집 가능), 브라우저에서 /landing-v1/landing-v1.js 가 동작을 붙입니다.
    · CSS 는 이 컴포넌트를 쓰는 라우트의 head.links 에 LANDING_V1_CSS 를 넣어 <head> 에서 읽습니다. */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { aptMode, kstToday } from "@/lib/sales-state";
 import fragment from "@/landing-v1/landing-v1.s2.html?raw";
 
-export const LANDING_V1_VERSION = "20261129";
+export const LANDING_V1_VERSION = "20261222";
 export const LANDING_V1_CSS = `/landing-v1/landing-v1.css?v=${LANDING_V1_VERSION}`;
 const LANDING_V1_JS = `/landing-v1/landing-v1.js?v=${LANDING_V1_VERSION}`;
 
@@ -36,6 +37,41 @@ function loadLandingScript(): Promise<void> {
   return loading;
 }
 
+/* ARK-1222-WEBFIX: 자바스크립트 없이 읽히는 원문도 오늘 문구만 남긴다.
+   날짜 밖 data-lv1-on 요소는 지우고, 날짜 안 요소의 lv1-off 는 뗀다. data-lv1-apt="fcfs" 는 선착순 기간에만, "post" 는 그 뒤(또는 스위치 「전 타입」)에만 남긴다. */
+function inRange(spec: string, d: string) {
+  const [from = "", to = from] = spec.split("~").map((x) => x.trim());
+  return (!from || d >= from) && (!to || d <= to);
+}
+export function landingHtml(src: string, d: string, apt = aptMode(d)): string {
+  const re = /<([a-z0-9]+)\b[^>]*\bdata-lv1-(?:on|apt)="[^>]*>/g;
+  let out = src;
+  for (;;) {
+    re.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    let hit = false;
+    while ((m = re.exec(out))) {
+      const on = /\bdata-lv1-on="([^"]*)"/.exec(m[0]);
+      const a = /\bdata-lv1-apt="(\w+)"/.exec(m[0]);
+      const keep = (!on || inRange(on[1], d)) && (!a || (a[1] === "fcfs") === (apt === "fcfs"));
+      if (keep) continue;
+      const tag = m[1];
+      const open = new RegExp(`<${tag}\\b|</${tag}>`, "g");
+      open.lastIndex = m.index + m[0].length;
+      let depth = 1;
+      let t: RegExpExecArray | null;
+      while (depth && (t = open.exec(out))) depth += t[0][1] === "/" ? -1 : 1;
+      out = out.slice(0, m.index) + out.slice(open.lastIndex);
+      hit = true;
+      break;
+    }
+    if (!hit) break;
+  }
+  out = out.replace(/<[^>]*\bdata-lv1-(?:on|apt)="[^"]*"[^>]*>/g, (tag) => tag.replace(/\s*\blv1-off\b/, ""));
+  const [y, mo, da] = d.split("-");
+  return out.replace(/(<b id="lv1-stamp">)[^<]*/, `$1${y}.${+mo}.${+da}`);
+}
+
 export function LandingV1() {
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -49,7 +85,9 @@ export function LandingV1() {
       window.LV1?.destroy(el?.querySelector("#lv1") ?? null);
     };
   }, []);
-  return <div ref={host} data-lv1-host="" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: fragment }} />;
+  // 객체를 매 렌더 새로 만들면 React 19가 innerHTML을 다시 써 init 결과를 지운다(한 번만 만든다).
+  const [html] = useState(() => ({ __html: landingHtml(fragment, kstToday()) }));
+  return <div ref={host} data-lv1-host="" suppressHydrationWarning dangerouslySetInnerHTML={html} />;
 }
 
 /** 작업지시서 33: 홈 메인을 랜딩 v1 로 그린다. false 로 바꾸면 기존 메인으로 돌아간다(배포 필요). */

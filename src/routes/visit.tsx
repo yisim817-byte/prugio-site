@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from "react";
+import { aptMode } from "@/lib/sales-state";
 import { createFileRoute } from "@tanstack/react-router";
 import { Photo, Shell } from "@/components/layout";
 import { PLACES, PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
@@ -15,18 +16,19 @@ const RRN = /(\d{6}\s*-?\s*[1-8]\d{6})|(\d{13})/;
 const FAQ = [
   { q: "온라인으로도 방문예약이 되나요?", a: `네. 이 페이지에서 이름과 휴대폰번호로 신청하시면 ${PROJECT_PHONE_DISPLAY}에서 연락드려 방문 일시를 안내해 드립니다. 전화(${PROJECT_PHONE_DISPLAY})로도 예약하실 수 있습니다.` },
   { q: "예약 없이 방문해도 되나요?", a: `견본주택 방문은 사전 예약제입니다. 방문 전 ${PROJECT_PHONE_DISPLAY}로 예약해 주세요.` },
-  { q: "스타벅스 커피 쿠폰은 어떻게 받나요?", a: `전화로 방문고객등록 후 모델하우스를 방문하시면 증정합니다. 지급 기준·기간은 ${PROJECT_PHONE_DISPLAY}로 확인해 주세요. 사전 공지 후 변경·조기 종료될 수 있습니다.` },
+  { q: "스타벅스 커피 쿠폰은 어떻게 받나요?", a: `방문고객등록 후 모델하우스를 방문하시면 스타벅스 커피 쿠폰을 증정합니다. 쿠폰 지급 조건은 ${PROJECT_PHONE_DISPLAY}로 확인해 주세요.` },
   { q: "방문고객등록이 청약 신청인가요?", a: "아닙니다. 방문고객등록은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다. 청약은 한국부동산원 청약홈에서 신청합니다." },
   { q: "어떤 상품을 상담받을 수 있나요?", a: "아파트, 오피스텔, 상업시설을 상담받으실 수 있습니다. 예약 전화 때 관심 상품을 말씀해 주세요." },
 ] as const;
 
-const SCHEDULE = [
-  ["오피스텔 견본주택 오픈", "12.4(금) 예정"],
-  ["오피스텔 청약", "12.7(월)"],
-  ["오피스텔 당첨자 발표", "12.11(금)"],
-  ["오피스텔 계약", "12.12(토)~12.13(일)"],
-  ["아파트 선착순 계약", "12.26(토) 예정"],
-] as const;
+// ARK-1222-WEBFIX: 지금 일정만(지난 일정 삭제). 12.27부터 선착순 줄은 「계약 상담」으로.
+function schedule(): ReadonlyArray<readonly [string, string]> {
+  const apt = aptMode();
+  return [
+    ["아파트 103㎡B · 오피스텔 · 상업시설", "지금 계약 가능"],
+    apt === "fcfs" ? ["아파트 84㎡ · 103㎡A 선착순 계약", "12.26(토) 예정"] : apt === "all" ? ["아파트 전 타입", "지금 계약 가능"] : ["아파트 84㎡ · 103㎡A", "계약 상담"],
+  ];
+}
 
 export const Route = createFileRoute("/visit")({
   head: () => ({
@@ -108,8 +110,8 @@ function PhoneVisit() {
 
           <section className="vr-benefit" aria-labelledby="vr-benefit-title">
             <h2 id="vr-benefit-title">방문 혜택</h2>
-            <p className="vr-benefit__body">전화로 방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
-            <p className="vr-note">※ 쿠폰 지급 기준·기간은 {PROJECT_PHONE_DISPLAY}로 확인해 주세요. 사전 공지 후 변경·조기 종료될 수 있습니다.</p>
+            <p className="vr-benefit__body">방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
+            <p className="vr-note">※ 쿠폰 지급 조건은 {PROJECT_PHONE_DISPLAY}로 확인해 주세요.</p>
             <p className="vr-note">※ 방문고객등록은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
           </section>
 
@@ -139,7 +141,7 @@ function PhoneVisit() {
             <div className="vr-cards">
               <a className="vr-card" href="/plans">
                 <strong>오피스텔</strong>
-                <p>987실 · 전용 105㎡·121㎡·136㎡ · 청약 12.7(월)</p>
+                <p>987실 · 전용 105㎡·121㎡·136㎡ · 지금 계약 가능</p>
               </a>
               <a className="vr-card" href="/103b">
                 <strong>아파트</strong>
@@ -164,7 +166,7 @@ function PhoneVisit() {
                 </tr>
               </thead>
               <tbody>
-                {SCHEDULE.map(([name, when]) => (
+                {schedule().map(([name, when]) => (
                   <tr key={name}>
                     <th scope="row">{name}</th>
                     <td>{when}</td>

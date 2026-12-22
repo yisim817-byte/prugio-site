@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/layout";
-import { PROJECT_PHONE_DISPLAY } from "@/data/content";
 import { SEO_ORIGIN } from "@/data/seo";
-import { B103Notice, B103_FAQ, B103_H1 } from "@/components/b103-notice";
 
 import { B103Now } from "@/components/b103-now";
 // 작업지시서 17 (2026-11-13): 103㎡B 선착순 공급 참여의향서 접수 안내. 주소는 7개 도메인 공통 /103b.
@@ -31,20 +29,12 @@ export const Route = createFileRoute("/103b")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: B103_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
           "@type": "WebPage",
           name: TITLE,
           description: DESCRIPTION,
           url: URL,
           inLanguage: "ko-KR",
-          dateModified: "2026-11-25",
+          dateModified: "2026-12-22",
         }),
       },
     ],
@@ -56,9 +46,8 @@ function Page() {
   return (
     <Shell>
       <div className="b103-shell">
-        {/* 작업지시서 35: 지금 안내. 아래 11.28 참여의향서 안내는 지난 안내로 그대로 둔다 */}
+        {/* 작업지시서 35 · ARK-1222-WEBFIX C4: 지금 안내만(예전 참여의향서 안내 컴포넌트는 두고 렌더하지 않는다) */}
         <B103Now />
-        <B103Notice phone={PROJECT_PHONE_DISPLAY} plansHref="/plans" contactHref="/contact" visitHref="/visit" />
       </div>
     </Shell>
   );
