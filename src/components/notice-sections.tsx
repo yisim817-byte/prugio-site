@@ -56,22 +56,27 @@ function Table({ columns, rows }: { columns: readonly string[]; rows: readonly (
 /** M2 · 청약 일정 */
 export function NoticeSchedule() {
   return (
-    <Block label="청약 일정" title="청라 아크원 푸르지오(APT) 청약 일정 — 입주자모집공고 기준">
-      <Lines
-        lines={[
-          "입주자모집공고 게시 2026.10.22(목)",
-          "특별공급 11.02(월)",
-          "일반공급 1순위 11.03(화)",
-          "일반공급 2순위 11.04(수)",
-          "당첨자 발표 11.10(화)",
-          "당첨자 서류접수 11.12(목)~11.16(월)",
-          "계약 11.22(일)~11.24(화)",
-          "견본주택 별도 공지 시까지 운영 · 오시는길 약도 참고",
-          "청약은 한국부동산원 청약홈(www.applyhome.co.kr)에서 인터넷으로 신청합니다.",
-          "※ 일정은 사업주체 사정에 따라 변경될 수 있으며, 입주자모집공고문이 우선합니다.",
-        ]}
-      />
-    </Block>
+    <section className="ak-wrap ak-page notice-block" aria-label="입주자모집공고 일정(종료)">
+      <details className="ak-details" data-past-notice="">
+        <summary>입주자모집공고 일정(종료)</summary>
+        <div className="ak-details__body">
+          <Lines
+            lines={[
+              "입주자모집공고 게시 2026.10.22(목)",
+              "특별공급 11.02(월)",
+              "일반공급 1순위 11.03(화)",
+              "일반공급 2순위 11.04(수)",
+              "당첨자 발표 11.10(화)",
+              "당첨자 서류접수 11.12(목)~11.16(월)",
+              "계약 11.22(일)~11.24(화)",
+              "견본주택 별도 공지 시까지 운영 · 오시는길 약도 참고",
+              "청약은 한국부동산원 청약홈(www.applyhome.co.kr)에서 인터넷으로 신청합니다.",
+              "※ 일정은 사업주체 사정에 따라 변경될 수 있으며, 입주자모집공고문이 우선합니다.",
+            ]}
+          />
+        </div>
+      </details>
+    </section>
   );
 }
 
