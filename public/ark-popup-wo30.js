@@ -37,7 +37,7 @@
   var APT = document.documentElement.getAttribute("data-apt-all") === "1" ? "all" : D <= "2026-12-26" ? "fcfs" : "consult";
   var S = document.currentScript || document.querySelector("script[src*='ark-popup-wo30']");
   var STAFF = !!(S && S.getAttribute("data-phone"));
-  var TEL = STAFF ? S.getAttribute("data-phone") : "1833-3872";
+  var TEL = STAFF ? S.getAttribute("data-phone") : "";
   var TELURL = "tel:" + TEL.replace(/\D/g, "");
   // 4-3: 버튼은 그 사이트에서 지금 열려 있는 방식. 본사는 온라인 전부, 직원은 data-visit / data-register 가 on 인 것만 온라인.
   var VISIT_ON = !STAFF || S.getAttribute("data-visit") === "on";
@@ -89,8 +89,8 @@
     );
   }
   if (STAFF) {
-    card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문예약 후 모델하우스 방문",
-      ["방문 전 " + TEL + "로 방문예약", "방문하시면 쿠폰을 안내해 드립니다"], V_LB, V_GO]);
+    card(["gift", "커피 쿠폰 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문고객등록 후 방문",
+      ["방문고객등록 후 모델하우스 방문 시", "스타벅스 커피 쿠폰 증정"], V_LB, V_GO]);
   } else {
     card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문고객등록 후 모델하우스 방문",
       ["받으신 문자를 보여주시면 쿠폰 발송", "지급 조건 문의 " + TEL], "방문고객등록", "/visit"]);
@@ -107,20 +107,23 @@
     ["타입 · 호실은 방문 상담 때 안내", "3개 동 · 최고 49층"], V_LB, V_GO]);
   card(["cm", "상업시설 관심고객등록", art("#2A2760", "96개 점포", "아크원 43 · 피크원 53"), "청라 아크원 푸르지오 애비뉴", "근린생활시설 1~2층", "지금 계약 가능",
     ["28m · 20m 도로변, 1층 층고 6m", "점포는 등록 후 담당자 안내"], REG_ON ? "상업시설 관심고객등록" : "전화 상담", regGo("commercial")]);
-  if (D <= "2026-12-27") {
+  // ARK-1225-STAFF3: 쓸 수 있는 이벤트 문구는 커피 쿠폰 한 줄뿐이라 행사 카드는 코드만 두고 띄우지 않는다.
+  var EVENT_CARD = false;
+  if (EVENT_CARD && D <= "2026-12-27") {
     var santa = D <= "2026-12-25";
     card(["ev", "12월 모델하우스 행사", art("rgb(21,66,55)", '12.27<tspan font-size="20">(일)</tspan>', "경품 추첨 14시 · 16시"), "연말 감사 경품 추첨", "행사 일정은 예정입니다", santa ? "12.24 · 12.25 산타 방문" : "12.27(일) 연말 경품 추첨",
       santa ? ["산타 방문은 사전예약, 하루 100명", "12.25(금)까지 케이크 증정, 선착순"] : ["경품 추첨은 14시 · 16시 두 번", "참여 방법은 현장에서 안내"], V_LB, V_GO]);
-  } else if (D <= "2027-01-03") {
+  } else if (EVENT_CARD && D <= "2027-01-03") {
     card(["ev", "1월 모델하우스 행사", art("rgb(21,66,55)", "1.2 · 1.3", "신년 타로점"), "1.3(일) 경품 추첨", "행사 일정은 예정입니다", "어린이 미술학교",
       ["1.6 · 1.9 · 1.13 · 1.16, 6~10세", "회당 40명, 현장에서 안내"], V_LB, V_GO]);
   }
+  cards.sort(function (a, b) { return (b.indexOf("akp-ot-t") > 0) - (a.indexOf("akp-ot-t") > 0); }); // 오피스텔 먼저
   if (!cards.length) return;
 
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261222p3";
+    link.href = "/ark-popup-wo30.css?v=20261225";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }

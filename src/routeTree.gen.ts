@@ -29,7 +29,9 @@ import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as UnitRouteImport } from './routes/unit'
 import { Route as VideoRouteImport } from './routes/video'
+import { Route as ViewRouteImport } from './routes/view'
 import { Route as VisitRouteImport } from './routes/visit'
 import { Route as ApiVisitRouteImport } from './routes/api/visit'
 import { Route as EventAptRouteImport } from './routes/event.apt'
@@ -135,9 +137,19 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnitRoute = UnitRouteImport.update({
+  id: '/unit',
+  path: '/unit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VideoRoute = VideoRouteImport.update({
   id: '/video',
   path: '/video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ViewRoute = ViewRouteImport.update({
+  id: '/view',
+  path: '/view',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VisitRoute = VisitRouteImport.update({
@@ -182,7 +194,9 @@ export interface FileRoutesByFullPath {
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
+  '/unit': typeof UnitRoute
   '/video': typeof VideoRoute
+  '/view': typeof ViewRoute
   '/visit': typeof VisitRoute
   '/api/visit': typeof ApiVisitRoute
   '/event/apt': typeof EventAptRoute
@@ -209,7 +223,9 @@ export interface FileRoutesByTo {
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
+  '/unit': typeof UnitRoute
   '/video': typeof VideoRoute
+  '/view': typeof ViewRoute
   '/visit': typeof VisitRoute
   '/api/visit': typeof ApiVisitRoute
   '/event/apt': typeof EventAptRoute
@@ -237,7 +253,9 @@ export interface FileRoutesById {
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
+  '/unit': typeof UnitRoute
   '/video': typeof VideoRoute
+  '/view': typeof ViewRoute
   '/visit': typeof VisitRoute
   '/api/visit': typeof ApiVisitRoute
   '/event/apt': typeof EventAptRoute
@@ -266,7 +284,9 @@ export interface FileRouteTypes {
     | '/premium'
     | '/privacy'
     | '/register'
+    | '/unit'
     | '/video'
+    | '/view'
     | '/visit'
     | '/api/visit'
     | '/event/apt'
@@ -293,7 +313,9 @@ export interface FileRouteTypes {
     | '/premium'
     | '/privacy'
     | '/register'
+    | '/unit'
     | '/video'
+    | '/view'
     | '/visit'
     | '/api/visit'
     | '/event/apt'
@@ -320,7 +342,9 @@ export interface FileRouteTypes {
     | '/premium'
     | '/privacy'
     | '/register'
+    | '/unit'
     | '/video'
+    | '/view'
     | '/visit'
     | '/api/visit'
     | '/event/apt'
@@ -348,7 +372,9 @@ export interface RootRouteChildren {
   PremiumRoute: typeof PremiumRoute
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
+  UnitRoute: typeof UnitRoute
   VideoRoute: typeof VideoRoute
+  ViewRoute: typeof ViewRoute
   VisitRoute: typeof VisitRoute
   ApiVisitRoute: typeof ApiVisitRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -496,11 +522,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/unit': {
+      id: '/unit'
+      path: '/unit'
+      fullPath: '/unit'
+      preLoaderRoute: typeof UnitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/video': {
       id: '/video'
       path: '/video'
       fullPath: '/video'
       preLoaderRoute: typeof VideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/view': {
+      id: '/view'
+      path: '/view'
+      fullPath: '/view'
+      preLoaderRoute: typeof ViewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/visit': {
@@ -565,7 +605,9 @@ const rootRouteChildren: RootRouteChildren = {
   PremiumRoute: PremiumRoute,
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
+  UnitRoute: UnitRoute,
   VideoRoute: VideoRoute,
+  ViewRoute: ViewRoute,
   VisitRoute: VisitRoute,
   ApiVisitRoute: ApiVisitRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,

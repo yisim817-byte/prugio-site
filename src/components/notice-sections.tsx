@@ -180,7 +180,8 @@ export function NoticeSpecial() {
 const UNIT_NOTE = "AI로 제작한 인테리어 연출 이미지입니다. 실제 평면·마감재·가구·창밖 조망과 다릅니다.";
 
 /** 타입 연출 이미지(작업지시서 10 · 3-8). 이미지 바로 아래 글자로 연출 고지. */
-function UnitFigure({ file, alt }: { file: string; alt: string }) {
+// ARK-1225-STAFF3: 생성 이미지는 쓰지 않아 연결을 끊었다.
+export function UnitFigure({ file, alt }: { file: string; alt: string }) {
   return (
     <figure className="unit-figure">
       <img src={`/units/${file}`} alt={alt} width={1168} height={784} loading="lazy" decoding="async" />
@@ -221,8 +222,6 @@ export function NoticeTypes() {
         <p>{`총 ${s.total}세대 (특별공급 ${s.special}세대 · 일반공급 ${s.general}세대) · ${s.buildings}개동 · ${s.floors} · 입주 ${s.moveIn}`}</p>
         <p>84㎡C — 4Bay 판상형, 맞통풍 구조, 2면 개방, 팬트리 수납</p>
         <PlanFigure file="plan-84c-redraw-v2" alt="청라 아크원 푸르지오 84㎡C 평면 안내도" type="84C" name="84㎡C" />
-        <UnitFigure file="unit-84c-living-ai.webp" alt="84㎡C 거실 인테리어 연출 이미지(AI 제작)" />
-        <UnitFigure file="unit-84c-living-kitchen-ai.webp" alt="84㎡C 거실·주방 인테리어 연출 이미지(AI 제작)" />
         <p>103㎡A — 알파룸을 더해 방 4개처럼 쓸 수 있는 구성, 넓은 팬트리, 별도 세탁실</p>
         <PlanFigure file="plan-103a-redraw-v2" alt="청라 아크원 푸르지오 103㎡A 평면 안내도" type="103A" name="103㎡A" />
         {/* PM 지시(2026-10-22): 103㎡A 평면 바로 아래에 /changeinfo 와 같은 공급금액표 */}
@@ -230,16 +229,10 @@ export function NoticeTypes() {
           <h3 className="notice-h3">주택형별 공급금액 (입주자모집공고문 6~20면)</h3>
           <PriceBody />
         </div>
-        <UnitFigure file="unit-103a-alpha-study-ai.webp" alt="103㎡A 알파룸을 서재로 꾸민 인테리어 연출 이미지(AI 제작)" />
         <p>※ 특화 내용은 현장 상품 설명 자료 기준이며 주택형·옵션 선택에 따라 다를 수 있으니 견본주택에서 확인해 주세요.</p>
         <p>견본주택에는 84A·103A 유니트가 설치되어 있습니다.</p>
         <p>학교: (가칭)청라10초 배치 예정(2031년 9월 개교 목표). 개교 전 입주하면 인근 학교에 임시 배치될 수 있고 개교 일정은 조정될 수 있습니다.</p>
         <p>※ 면적은 소수점 넷째 자리까지 표기하며 등기 면적과 차이가 있을 수 있습니다. 평면 형태와 마감은 견본주택과 입주자모집공고문으로 확인해 주세요.</p>
-      </div>
-      <h3 className="notice-h3">인테리어 연출</h3>
-      <div className="unit-gallery">
-        <UnitFigure file="interior-master-bedroom-ai.webp" alt="침실 인테리어 연출 이미지(AI 제작)" />
-        <UnitFigure file="interior-bathroom-ai.webp" alt="욕실 인테리어 연출 이미지(AI 제작)" />
       </div>
     </Block>
   );

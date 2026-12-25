@@ -1,18 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Shell, SubHero, pageHead } from "@/components/layout";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/video")({
-  head: () => pageHead("홍보영상"),
-  component: Page,
-});
-
-function Page() {
-  return (
-    <Shell>
-      <SubHero en="MEDIA" title="홍보영상" crumbs="홍보센터 / 홍보영상" />
-      <article className="ak-wrap ak-page">
-        <p>현재 등록된 홍보영상이 없습니다.</p>
-      </article>
-    </Shell>
-  );
-}
+// ARK-1225-STAFF3: 홍보영상 화면은 닫고 옛 주소는 첫 화면으로 보낸다.
+export const Route = createFileRoute("/video")({ beforeLoad: () => { throw redirect({ to: "/", replace: true }); } });

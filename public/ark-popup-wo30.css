@@ -66,3 +66,12 @@ html.akp-open{overflow:hidden}
   .akp-x{top:0;right:auto;left:100%;width:32px}
   .akp-x span{top:0;bottom:auto;left:5px;right:auto}
 }
+/* ARK-1225-STAFF3: 카드 디자인 그대로 크기만 줄여 4장을 한 화면에 나열한다(가로 넘김 없음). */
+.akp{--cw:min(45vw,calc((100dvh - 96px) / 2 / 1.92),260px);padding:52px 0 16px}
+.akp-list{display:grid;grid-template-columns:repeat(2,var(--cw));justify-content:center;margin:0;padding:0;overflow:visible}
+.akp-dots{display:none}
+.akp-x{left:auto;right:calc(50% - var(--cw) - var(--gap) / 2)}
+@media (max-width:1179.98px){.g-title{font-size:7.4cqw}.g-txt{letter-spacing:-.05em;padding:0 1cqw 5cqw}}
+@media (min-width:1180px){.akp{--cw:224px;padding:calc(44px + 8px) 0}.akp-list{grid-template-columns:repeat(4,var(--cw))}.akp-x{right:0}}
+@media (min-width:1424px){.akp{--cw:264px}}
+@media (max-width:1179.98px){.g-btns{grid-template-columns:1fr;height:auto}.g-btns>*{min-height:44px}.g-go{order:-1;font-size:13px}.g-today{font-size:12px}.g-cut{white-space:normal;letter-spacing:-.04em;padding:0 1cqw}.g-cut:empty{display:none}}

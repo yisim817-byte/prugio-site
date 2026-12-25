@@ -4,13 +4,13 @@ import { PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
 import { SEO_ORIGIN } from "@/data/seo";
 import { AS_OF, AS_OF_ISO, OT_NOW, aptMode } from "@/lib/sales-state";
 
-const H1 = "청라 아크원 푸르지오 아파트 vs 오피스텔 비교";
-const TITLE = "청라 아크원 푸르지오 아파트 vs 오피스텔 비교 | 가격·면적·청약자격·전매·중도금";
+const H1 = "청라 아크원 푸르지오 오피스텔 · 아파트 비교";
+const TITLE = "오피스텔 · 아파트 비교 | 가격·면적·청약자격·전매·중도금 | 청라 아크원 푸르지오";
 const DESCRIPTION =
-  "청라 아크원 푸르지오 아파트 868세대와 오피스텔 987실을 공급금액·전용면적·전용률·주차·청약자격·전매·중도금 조건으로 비교했습니다. 입주자모집공고(2026.10.22)·오피스텔 분양광고(2026.11.20) 기준.";
+  "청라 아크원 푸르지오 오피스텔 987실과 아파트 868세대를 공급금액·전용면적·전용률·주차·청약자격·전매·중도금 조건으로 비교했습니다. 입주자모집공고(2026.10.22)·오피스텔 분양광고(2026.11.20) 기준.";
 const URL = `${SEO_ORIGIN}/compare`;
 const LEAD =
-  "청라 아크원 푸르지오는 한 단지 안에 아파트 868세대와 오피스텔 987실을 함께 공급합니다. 두 상품의 공급금액·넓이·청약자격·전매·중도금 조건을 공고 원문 기준으로 나란히 정리했습니다.";
+  "청라 아크원 푸르지오는 한 단지 안에 오피스텔 987실과 아파트 868세대를 함께 공급합니다. 두 상품의 공급금액·넓이·청약자격·전매·중도금 조건을 공고 원문 기준으로 나란히 정리했습니다.";
 
 // ARK-1222-WEBFIX C2: 맨 아래 현황 줄은 판매 상태(날짜·스위치)에 따라 만든다.
 function rows(): ReadonlyArray<readonly [string, string, string]> { const apt = aptMode(); return [
@@ -96,7 +96,7 @@ export const Route = createFileRoute("/compare")({
                 "@id": `${URL}#breadcrumb`,
                 itemListElement: [
                   { "@type": "ListItem", position: 1, name: "청라 아크원 푸르지오", item: SEO_ORIGIN },
-                  { "@type": "ListItem", position: 2, name: "아파트 vs 오피스텔 비교", item: URL },
+                  { "@type": "ListItem", position: 2, name: "오피스텔 · 아파트 비교", item: URL },
                 ],
               },
             ],
@@ -120,34 +120,34 @@ function Page() {
   const faq = faqs(PROJECT_PHONE_DISPLAY);
   return (
     <Shell>
-      <SubHero title={H1} crumbs="청약안내 / 아파트 vs 오피스텔 비교" />
+      <SubHero title={H1} crumbs="오피스텔 / 상품 비교" />
       <article className="ak-wrap ak-page cmp-page">
         <p className="ak-lead">{LEAD}</p>
         <h2 className="ak-h2">한눈에 비교</h2>
         <div className="cmp-scroll">
           <table className="ak-tbl">
-            <caption className="cmp-caption">아파트와 오피스텔 비교</caption>
+            <caption className="cmp-caption">오피스텔과 아파트 비교</caption>
             <thead>
               <tr>
                 <th scope="col">항목</th>
-                <th scope="col">아파트</th>
                 <th scope="col">오피스텔</th>
+                <th scope="col">아파트</th>
               </tr>
             </thead>
             <tbody>
               {rows().map(([k, a, b]) => (
                 <tr key={k}>
                   <th scope="row">{k}</th>
-                  <td>{a}</td>
                   <td>{b}</td>
+                  <td>{a}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <h2 className="ak-h2">같은 2층이면 얼마나 다를까</h2>
-        <p>아파트 103㎡B 201동 1호 2층 11억 950만원 / 오피스텔 105㎡OA 301동 3호 2층 7억 7,140만원 → 차이 3억 3,810만원</p>
-        <p>아파트 103㎡와 오피스텔 105㎡를 같은 층끼리 비교하면 차이는 1억 6,100만~3억 3,810만원입니다(층·호실별로 다름).</p>
+        <p>오피스텔 105㎡OA 301동 3호 2층 7억 7,140만원 / 아파트 103㎡B 201동 1호 2층 11억 950만원 → 차이 3억 3,810만원</p>
+        <p>오피스텔 105㎡와 아파트 103㎡를 같은 층끼리 비교하면 차이는 1억 6,100만~3억 3,810만원입니다(층·호실별로 다름).</p>
         <small>특정 호실끼리 비교한 예시이며 실제 공급금액은 타입·층·호실별로 다릅니다.</small>
         <h2 className="ak-h2">고를 때 확인할 것</h2>
         <ul>
