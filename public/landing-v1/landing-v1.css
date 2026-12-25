@@ -291,7 +291,7 @@ html.lv1-js .lv1.lv1.lv1.lv1 .lv1-kb.lv1-in img{transform:scale(1)}
 @media (max-width:860px){
 .lv1.lv1.lv1.lv1 .lv1-b103 .lv1-grid,.lv1.lv1.lv1.lv1 .lv1-cp .lv1-grid,.lv1.lv1.lv1.lv1 .lv1-vt .lv1-grid{grid-template-columns:1fr}
 .lv1.lv1.lv1.lv1 .lv1-b103 .lv1-pic{aspect-ratio:4/3}
-.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge{right:12px;top:-30px;width:108px;height:108px;font-size:13px}
+.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge{right:12px;top:12px;width:108px;height:108px;font-size:13px}
 .lv1.lv1.lv1.lv1 .lv1-panel{grid-template-columns:1fr}
 .lv1.lv1.lv1.lv1 .lv1-panel .lv1-plan{border-right:0;border-bottom:1px solid var(--line);min-height:0;padding:20px}
 .lv1.lv1.lv1.lv1 .lv1-pts{grid-template-columns:1fr}
@@ -364,3 +364,12 @@ html:has(#lv1) .quick-mo,html:has(#lv1) nav.mbar,html:has(#lv1) .mobile-cta,html
 /* ARK-1222-WEBFIX D2: 판매 현황 카드 글자 11px 아래로 내려가지 않게 */
 .lv1.lv1.lv1.lv1 .lv1-card .lv1-tr b{font-size:max(11px,3.6cqw)}
 .lv1.lv1.lv1.lv1 .lv1-card .lv1-tr span,.lv1.lv1.lv1.lv1 .lv1-card .lv1-st .lv1-chip{font-size:max(11px,3.9cqw)}
+/* ARK-1225-S1OFFICIAL: 오피스텔 구역의 타입별 공급금액 8줄(구역의 상자 · 선 · 글자 모양 그대로) */
+.lv1.lv1.lv1.lv1 .lv1-otp{margin-top:14px;padding:28px 26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lv1.lv1.lv1.lv1 .lv1-otp h3{font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.04em}
+.lv1.lv1.lv1.lv1 .lv1-otp dl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:0 64px;margin-top:12px}
+.lv1.lv1.lv1.lv1 .lv1-otp dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0}
+.lv1.lv1.lv1.lv1 .lv1-otp dt{font-family:var(--en);font-size:18px;letter-spacing:.04em;color:#CFE7DA}
+.lv1.lv1.lv1.lv1 .lv1-otp dd{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.04em;white-space:nowrap}
+.lv1.lv1.lv1.lv1 .lv1-otp p{font-size:14px;color:rgba(255,255,255,.72);margin-top:12px}
+@media (max-width:860px){.lv1.lv1.lv1.lv1 .lv1-otp{padding:22px 18px}.lv1.lv1.lv1.lv1 .lv1-otp dl{display:block}.lv1.lv1.lv1.lv1 .lv1-otp dd{font-size:17px}.lv1.lv1.lv1.lv1 .lv1-otp dt{font-size:16px}}

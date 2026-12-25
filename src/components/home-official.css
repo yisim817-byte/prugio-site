@@ -1,0 +1,125 @@
+/* 운영 중인 푸르지오청라.site(prugio-cheongna b16c43c landing-redesign.css)의 헤더 · 전체 메뉴 · 히어로 규칙 그대로 */
+@font-face{font-family:ArkEditorial;src:url('/redesign/editorial.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+.rd{--rd-green:#123f36;--rd-cream:#f4f0e8;--rd-gold:#d4b985;--rd-ink:#172c26;--rd-line:#d5d9cf;background:var(--rd-cream);color:var(--rd-ink);font-family:Arial,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;font-size:16px;line-height:1.7;overflow:clip}
+.rd *{box-sizing:border-box}
+.rd h1,.rd h2,.rd p{margin:0}
+.rd a{color:inherit;text-decoration:none}
+.rd button{font:inherit}
+.rd button{cursor:pointer}
+.rd :focus-visible{outline:3px solid #d1a85c;outline-offset:5px}
+.rd button:disabled{cursor:wait;opacity:.65}
+.rd h1,.rd h2{font-family:ArkEditorial,'Noto Serif CJK KR',serif;font-weight:400;letter-spacing:-.055em;word-break:keep-all}
+.rd h2{font-size:clamp(32px,3.8vw,54px);line-height:1.45}
+.rd-kicker{font-size:11px;line-height:1.5;letter-spacing:.16em;font-weight:600}
+.rd-btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:13px 24px;font-size:14px;font-weight:600;line-height:1.4;border:1px solid transparent;border-radius:0}
+.rd-btn-gold{background:var(--rd-gold);color:#142e27!important}
+.rd-btn-green{background:var(--rd-green);color:white!important}
+.rd-btn-outline{border-color:#c3c6bd;color:white;background:#092b235c}
+.rd-btn:hover{filter:brightness(.95)}
+.rd-skip{position:fixed;z-index:1000;top:-100px;left:16px;background:white;padding:12px}
+.rd-skip:focus{top:8px}
+.rd-header{height:88px;padding:0 4.2%;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;z-index:50;background:#103a32;color:#fff;border-bottom:1px solid #ffffff26}
+.rd-logo{line-height:1.25;display:flex;flex-direction:column;justify-content:center;min-height:44px;gap:5px;flex-shrink:0}
+.rd-logo>span{font-family:Georgia,serif;letter-spacing:.16em;font-size:24px}
+.rd-logo small{font-size:11px;font-weight:400;letter-spacing:.03em}
+.rd-nav{display:flex;gap:28px;font-size:13px}
+.rd-nav a{min-height:44px;display:flex;align-items:center}
+.rd-header-actions{display:flex;align-items:center;gap:22px}
+.rd-header-phone{display:flex;align-items:center;gap:9px;font-size:18px;letter-spacing:.04em;min-height:44px}
+.rd-header .rd-btn{min-height:44px;padding:10px 16px;gap:13px;font-size:13px}
+.rd-header-phone svg{width:17px}
+.rd-hero{position:relative;min-height:700px;height:calc(100svh - 88px);max-height:1000px;color:white;background:#1c453e;isolation:isolate}
+.rd-hero-poster,.rd-hero-shade{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.rd-hero-poster img{width:100%;height:100%;object-fit:cover}
+.rd-hero-shade{background:linear-gradient(90deg,rgba(3,28,23,.80) 0%,rgba(3,28,23,.55) 44%,rgba(3,28,23,.08) 85%),linear-gradient(0deg,rgba(3,28,23,.6),transparent 32%);z-index:0}
+.rd-hero-inner{position:relative;z-index:1;width:min(1250px,calc(100% - 112px));margin:auto;padding:8vh 0 100px}
+.rd-hero .rd-kicker{color:#e0ccb0;margin-bottom:30px}
+.rd-hero-line{font-size:19px;margin-bottom:15px!important}
+.rd-hero h1{font-size:clamp(54px,5.7vw,84px);line-height:1.24;letter-spacing:-.04em;text-shadow:0 2px 20px #0e231a22}
+.rd-hero h1 span{display:block;margin-top:4px}
+.rd-hero-desc{margin-top:26px!important;font-size:15px;line-height:1.85;color:#f2f3ec}
+.rd-hero-actions{display:flex;gap:12px;margin-top:32px}
+.rd-hero-notice{display:inline-flex;align-items:center;gap:28px;font-size:12px;color:#e0e9df!important;border-bottom:1px solid #ffffff60;padding:12px 0;margin-top:14px}
+.rd-hero-bottom{position:absolute;bottom:24px;left:4.2%;right:4.2%;display:flex;align-items:center;gap:24px;font-size:11px;color:#eef1e6}
+.rd-hero-bottom>a{font-size:12px;display:flex;gap:30px;align-items:center}
+.rd-hero-bottom>p{margin-left:auto;max-width:400px}
+.rd-close{position:absolute;right:12px;top:10px;width:44px;height:44px;background:none;border:0;font-size:30px!important;color:#254638}
+@media(min-width:1500px){.rd-hero-inner{padding-top:11vh}
+}
+@media(max-width:1100px){.rd-nav{gap:16px}
+.rd-nav a:last-child{display:none}
+.rd-header-actions{gap:15px}
+.rd-header-phone{font-size:15px}
+.rd-hero-inner{width:calc(100% - 80px)}
+}
+@media(max-width:760px){.rd{font-size:14px}
+.rd-header{height:72px;padding:0 22px;gap:12px}
+.rd-logo>span{font-size:21px}
+.rd-logo small{font-size:9px}
+.rd-nav,.rd-header-actions .rd-btn{display:none}
+.rd-header-phone{font-size:15px;gap:7px}
+.rd-header-phone svg{width:15px}
+.rd-hero{height:calc(100svh - 72px);min-height:650px;max-height:880px}
+.rd-hero-shade{background:linear-gradient(90deg,#052e2599,#052e2515),linear-gradient(180deg,#082f2577 0%,#082f2544 50%,#052719b3 100%)}
+.rd-hero-inner{width:calc(100% - 48px);padding:48px 0 105px}
+.rd-hero .rd-kicker{font-size:10px;margin-bottom:26px}
+.rd-hero-line{font-size:15px;margin-bottom:14px!important}
+.rd-hero h1{font-size:clamp(40px,10.9vw,64px);line-height:1.3}
+.rd-hero-desc{font-size:13px;margin-top:22px!important}
+.rd-hero-actions{flex-direction:column;align-items:flex-start;gap:10px;margin-top:28px}
+.rd-hero-actions .rd-btn{min-width:218px;min-height:48px;padding:12px 20px;justify-content:space-between;font-size:13px}
+.rd-hero-actions .rd-btn-outline{display:none}
+.rd-hero-notice{font-size:11px;margin-top:12px}
+.rd-hero-bottom{left:24px;right:24px;bottom:88px;flex-wrap:wrap;gap:10px}
+.rd-hero-bottom>a{display:none}
+.rd-hero-bottom>p{margin:0;max-width:245px;font-size:9px;line-height:1.6}
+.rd h2{font-size:32px;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){.rd *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+.rd-menu-toggle{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff65;color:#fff;background:transparent;font-size:23px!important;flex:0 0 44px}
+.rd-menu{margin:auto;padding:0;border:0;max-width:min(640px,calc(100vw - 32px));width:640px;max-height:calc(100dvh - 32px);background:var(--rd-cream);color:var(--rd-ink)}
+.rd-menu::backdrop{background:#082a25cc}
+.rd-menu-inner{position:relative;padding:38px}
+.rd-menu h2{font-size:32px;margin:15px 0 22px}
+.rd-menu nav{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.rd-menu nav a{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1px solid var(--rd-line);font-size:14px}
+.rd-menu .rd-close{color:var(--rd-green)}
+.rd-hero-presale{display:inline-block;margin-top:14px!important;padding:5px 11px;border:1px solid #e0c991;color:#f7e4bc;font-size:14px;font-weight:600}
+.rd-hero-notice{max-width:640px;line-height:1.8}
+.rd-hero-inner{padding-top:5vh}
+.rd-hero{min-height:740px}
+@media(max-width:1100px){.rd-nav{display:none}
+}
+@media(max-width:760px){.rd-header{padding-inline:16px}
+.rd-header-actions{gap:10px}
+.rd-logo>span{font-size:19px}
+.rd-header-phone{font-size:13px;gap:5px}
+.rd-header-phone svg{display:none}
+.rd-hero{min-height:700px}
+.rd-hero-inner{padding-top:30px}
+.rd-hero .rd-kicker{margin-bottom:18px}
+.rd-hero-desc{margin-top:17px!important}
+.rd-hero-actions{margin-top:20px}
+.rd-hero-presale{font-size:12px;margin-top:12px!important}
+.rd-hero-notice{display:block;font-size:11px;max-width:330px}
+.rd-menu-inner{padding:28px 22px}
+.rd-menu nav{gap:0 20px}
+.rd-menu nav a{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.rd *{scroll-behavior:auto!important}
+}
+.rd-header .rd-header-visit{display:inline-flex;background:transparent;border-color:#ffffff73;color:#fff}
+.rd-header .rd-header-visit:hover{border-color:#fff}
+@media(max-width:1100px){.rd-header .rd-header-visit{display:none}
+}
+@media(max-width:760px){.rd .rd-logo small,.rd .rd-kicker,.rd .rd-hero-bottom p{font-size:11px}
+}
+/* S1에서 더한 것: 버튼 두 개 + 전화 */
+.rd-hero-tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-left:10px;font-size:18px;letter-spacing:.04em}
+.rd-hero-notice{display:table}
+@media(max-width:760px){.rd-hero-actions{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}.rd-hero-actions .rd-btn,.rd-hero-actions .rd-btn-outline{display:inline-flex;min-width:0;padding:12px 14px;gap:8px}.rd-hero-tel{grid-column:1/-1;margin:0;font-size:17px}.rd-hero-notice{margin-top:0;padding:6px 0;min-height:44px;line-height:32px}}
+.rd-hero-poster img{object-position:60% 50%}
+@media(max-width:760px){.rd-hero-poster img{object-position:60% 0}}
+/* S2: 단추가 하나라 휴대폰에서도 전화가 옆에 온다 */
+@media(max-width:760px){.rd-hero-tel{grid-column:auto;justify-content:center}}

@@ -43,7 +43,7 @@
   var VISIT_ON = !STAFF || S.getAttribute("data-visit") === "on";
   var REG_ON = !STAFF || S.getAttribute("data-register") === "on";
   var V_GO = VISIT_ON ? "/visit" : TELURL, V_LB = VISIT_ON ? "방문고객등록" : "전화 방문예약";
-  function regGo(product) { return REG_ON ? "/register?product=" + product : TELURL; }
+  function regGo(product) { return REG_ON ? "/register?product=" + product : V_GO; }
   var cards = [];
   var CURVES = '<g fill="none" stroke="#fff" stroke-width="5" opacity=".1"><path d="M-10 118C40 84 96 76 210 92"/><path d="M-10 132C46 98 100 90 210 106"/></g>';
   // 그림 칸: 카드 가로 63% · 높이는 쿠폰 그림과 같음(같은 viewBox) · 상품 색 바탕 + 흰 글자 2줄
@@ -97,7 +97,7 @@
   }
   if (APT === "fcfs") {
     card(["apt", "아파트 선착순 계약", art("#C3395A", '12.26<tspan font-size="20">(토)</tspan>', "선착순 계약 예정"), "84㎡A · B · C · D · 103㎡A", "일정 · 대상은 사업주체 공지에 따릅니다", "103㎡B는 지금 계약 가능",
-      ["선착순은 참여 고객등록 후 안내", "고객등록은 계약이 아닙니다"], STAFF ? (REG_ON ? "선착순 참여 고객등록" : "전화 상담") : "선착순 참여 고객등록", STAFF ? regGo("apt") : "/fcfs"]);
+      ["선착순은 참여 고객등록 후 안내", "고객등록은 계약이 아닙니다"], STAFF ? (REG_ON ? "선착순 참여 고객등록" : VISIT_ON ? "방문예약 신청" : V_LB) : "선착순 참여 고객등록", STAFF ? regGo("apt") : "/fcfs"]);
   } else {
     // 12.27~ 원장 문구. 스위치(전 타입)일 때는 ②·③ 작은 글자만 「지금 계약 가능」으로 바꾼다.
     card(["apt", APT === "all" ? "아파트 지금 계약 가능" : "아파트 계약 상담", art("#C3395A", "84 · 103㎡", APT === "all" ? "지금 계약 가능" : "계약 상담", 27), "103㎡B 지금 계약 가능", "", "방문 상담 후 계약",
@@ -106,7 +106,7 @@
   card(["ot", "오피스텔 지금 계약 가능", art("#32555B", "987실", "전용 105 · 121 · 136㎡"), "청약통장 없이 계약", "만 19세 이상", "방문 상담 후 계약",
     ["타입 · 호실은 방문 상담 때 안내", "3개 동 · 최고 49층"], V_LB, V_GO]);
   card(["cm", "상업시설 관심고객등록", art("#2A2760", "96개 점포", "아크원 43 · 피크원 53"), "청라 아크원 푸르지오 애비뉴", "근린생활시설 1~2층", "지금 계약 가능",
-    ["28m · 20m 도로변, 1층 층고 6m", "점포는 등록 후 담당자 안내"], REG_ON ? "상업시설 관심고객등록" : "전화 상담", regGo("commercial")]);
+    ["28m · 20m 도로변, 1층 층고 6m", "점포는 등록 후 담당자 안내"], REG_ON ? "상업시설 관심고객등록" : VISIT_ON ? "방문예약 신청" : V_LB, regGo("commercial")]);
   // ARK-1225-STAFF3: 쓸 수 있는 이벤트 문구는 커피 쿠폰 한 줄뿐이라 행사 카드는 코드만 두고 띄우지 않는다.
   var EVENT_CARD = false;
   if (EVENT_CARD && D <= "2026-12-27") {
@@ -123,7 +123,7 @@
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261225";
+    link.href = "/ark-popup-wo30.css?v=20261225c";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }

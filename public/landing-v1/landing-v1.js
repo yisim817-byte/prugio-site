@@ -171,7 +171,7 @@
       }, { rootMargin: "-45% 0px -50% 0px" });
       CHAPTERS.forEach(function (id) { var el = root.querySelector("#lv1-" + id); if (el) io2.observe(el); });
       st.io.push(io2);
-      var now = root.querySelector("#lv1-now");
+      var now = root; /* 구역 순서가 바뀌어도 본문이 시작되면 보인다 */
       var onScroll = function () {
         if (!now) return;
         var r = now.getBoundingClientRect();

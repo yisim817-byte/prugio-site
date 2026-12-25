@@ -75,3 +75,5 @@ html.akp-open{overflow:hidden}
 @media (min-width:1180px){.akp{--cw:224px;padding:calc(44px + 8px) 0}.akp-list{grid-template-columns:repeat(4,var(--cw))}.akp-x{right:0}}
 @media (min-width:1424px){.akp{--cw:264px}}
 @media (max-width:1179.98px){.g-btns{grid-template-columns:1fr;height:auto}.g-btns>*{min-height:44px}.g-go{order:-1;font-size:13px}.g-today{font-size:12px}.g-cut{white-space:normal;letter-spacing:-.04em;padding:0 1cqw}.g-cut:empty{display:none}}
+/* ARK-1225-S1OFFICIAL: 좁은 화면에서 상단 띠가 팝업 닫기 단추를 가리지 않게 */
+@media (max-width:1179.98px){html.akp-open #plan-open-bar{visibility:hidden}}

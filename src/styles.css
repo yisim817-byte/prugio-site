@@ -5068,75 +5068,52 @@ html[data-om-hd="clear"] .ak-hd__item > a:hover {
 .plan-figure img { display: block; width: 100%; height: auto; border: 1px solid #e3e3e3; }
 .plan-figure figcaption { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--color-muted, #555); }
 
-/* ── 작업지시서 13 (2026-10-22): 헤더 → 단계 띠 → 본문, 헤더·하단 바·사전등록 팝업을 아크원푸르지오.site(A)와 같은 값으로 ── */
-/* 헤더: A 값 — 높이 90(PC)·72(태블릿)·70(휴대폰), 하위 페이지는 흰 바탕(0.85+블러)·초록 글자, 홈은 검정 바탕·흰 글자 */
-.ak-hd {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  border-bottom: 0;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  color: #004b45;
-  font-family: "SUIT", "Pretendard", sans-serif;
-}
-.ak-hd > .ak-wrap.ak-hd__row {
-  position: relative;
-  width: 100%;
-  max-width: none;
-  height: 70px;
-  gap: 12px;
-  padding: 0 20px;
-}
-.ak-hd__brand { margin-right: auto; color: inherit; }
-.ak-hd__name { font-family: inherit; font-size: 16px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: inherit; }
-.ak-hd__sep, .ak-hd__mark, .ak-hd .ak-hd__cta { display: none !important; }
-.ak-hd__tel { display: none; color: inherit; }
-.ak-hd__mtel {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 32px; height: 32px; border: 1px solid rgb(0 75 69 / 0.2); border-radius: 50%; color: inherit; font-size: 0;
-}
-.ak-hd__mtel::after { content: "☎"; font-size: 14px; }
-.ak-hd__menu { width: 40px; height: 40px; margin-left: 0; border: 0; border-radius: 0; color: inherit; background: transparent; }
-@media (min-width: 768px) {
-  .ak-hd > .ak-wrap.ak-hd__row { height: 72px; padding: 0 50px; }
-}
-@media (min-width: 1200px) {
-  .ak-hd > .ak-wrap.ak-hd__row { height: 90px; padding: 0 80px; gap: 24px; }
+/* ══ 작업지시서 13 (2026-10-22): 아크원푸르지오.site(A) 기준 통일 — 헤더 → 단계 띠 → 본문, 팝업 3종, 하단 바, 방문예약 페이지 ══ */
+/* 헤더: A 값(높이 90 / 72 / 70, 로고 22px 800, 전화 26px 700). 하위 페이지는 흰 반투명, 홈은 A처럼 어두운 바탕에 흰 글자 */
+.ak-hd { background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid rgba(0, 0, 0, 0.06); backdrop-filter: blur(8px); }
+.ak-hd__row { height: 70px; }
+.ak-hd__name { font-family: var(--font-sans); font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: #004b45; }
+.ak-hd__sep, .ak-hd__mark { display: none !important; }
+.ak-hd__item > a { padding: 0; line-height: 70px; color: #004b45; font-size: 16px; }
+.ak-hd__tel { color: #004b45; font-size: 22px; font-weight: 700; }
+.ak-hd__tel small { display: none; }
+@media (min-width: 1025px) {
+  .ak-hd__row { height: 72px; }
   .ak-hd__name { font-size: 22px; }
-  .ak-hd__nav {
-    position: absolute; top: 0; left: 50%; display: flex; height: 100%; gap: 18px; margin: 0;
-    transform: translateX(-50%); color: inherit; font-size: 16px; font-weight: 500;
-  }
-  .ak-hd__item { display: flex; align-items: center; height: 100%; }
-  .ak-hd__item > a { display: flex; align-items: center; height: 100%; padding: 0 6px; white-space: nowrap; }
-  .ak-hd__item > a:hover { color: inherit; opacity: 0.75; }
-  .ak-hd__tel { display: flex; margin-left: 0; font-size: 26px; font-weight: 700; color: inherit; }
-  .ak-hd__mtel { display: none; }
+  .ak-hd__item > a { line-height: 72px; }
+  .ak-hd__tel { font-size: 26px; }
 }
-/* 홈: A처럼 불투명 검정 헤더 + 흰 글자(장면과 관계없이). 히어로는 띠 아래에서 시작한다 */
-html[data-om-hd] .ak-hd { background: #000; backdrop-filter: none; border-bottom-color: transparent; }
+@media (min-width: 1421px) {
+  .ak-hd__row { height: 90px; }
+  .ak-hd__item > a { line-height: 90px; }
+}
+html[data-om-hd] .ak-hd { background: #111111; border-bottom-color: rgba(255, 255, 255, 0.08); backdrop-filter: none; }
 html[data-om-hd] .ak-hd__name,
-html[data-om-hd] .ak-hd__nav,
 html[data-om-hd] .ak-hd__item > a,
 html[data-om-hd] .ak-hd__tel,
-html[data-om-hd] .ak-hd__mtel,
 html[data-om-hd] .ak-hd__menu { color: #fff; }
-html[data-om-hd] .ak-hd__mtel { border-color: rgba(255, 255, 255, 0.4); }
+html[data-om-hd] .ak-hd__menu { border-color: rgba(255, 255, 255, 0.6); }
+html[data-om-hd] .ak-hd__item > a:hover { color: rgba(255, 255, 255, 0.78); }
+/* 홈 히어로: 투명 헤더 아래로 올라가던 음수 여백을 없애고 띠 아래에서 시작 */
 .om-hero { margin-top: 0; }
+@media (min-width: 1025px) {
+  .om--stage .om-hero { height: calc(var(--vh) - var(--om-util) - var(--om-hd, 0px) - var(--om-band, 0px)); }
+}
+/* 단계 띠 자리 */
+.ak-phase-band-slot:not(:empty) { position: relative; z-index: 39; }
 
-/* 휴대폰 하단 고정 바: A(quick-mo) 값 — 1024px 이하, 높이 56, 초록 바탕, 흰 굵은 글자, 가운데 구분선 */
-.ak-mbar { display: none; }
+/* 휴대폰 하단 고정 바: A quick-mo 와 같게(높이 56, 초록 바탕, 흰 글자 굵게, 가운데 구분선) */
 @media (max-width: 1024px) {
-  .ak-mbar {
-    position: sticky; bottom: 0; z-index: 1050; display: grid; grid-template-columns: 1fr 1fr;
-    min-height: calc(56px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-    border-top: 0; background: #004b45; color: #fff;
-  }
-  .ak-mbar a { display: flex; height: auto; min-height: 56px; align-items: center; justify-content: center; background: transparent; color: #fff; font-size: 16px; font-weight: 700; }
-  .ak-mbar a + a { background: transparent; color: #fff; border-left: 1px solid color-mix(in srgb, #fff 35%, transparent); }
+  .ak-mbar { display: grid !important; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1050; min-height: calc(56px + env(safe-area-inset-bottom)); border-top: 0; background: #004b45; }
+  .ak-mbar a, .ak-mbar a + a { height: 56px; background: transparent; color: #fff; font-size: 16px; font-weight: 700; }
+  .ak-mbar a + a { border-left: 1px solid rgba(255, 255, 255, 0.35); }
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 }
 
+/* 헤더 가로 여백: A 값(80 / 50 / 20px), 가운데 고정폭 대신 화면 폭 */
+.ak-hd > .ak-wrap.ak-hd__row { width: auto; max-width: none; margin: 0; padding: 0 20px; }
+@media (min-width: 1025px) { .ak-hd > .ak-wrap.ak-hd__row { padding: 0 50px; } .ak-hd__nav { margin-left: auto; margin-right: auto; } }
+@media (min-width: 1421px) { .ak-hd > .ak-wrap.ak-hd__row { padding: 0 80px; } }
 /* 사전등록 팝업: A(prereg-popup) 값 그대로 */
 .prereg-pop { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; }
 .prereg-pop__bg { position: absolute; inset: 0; border: 0; background: color-mix(in srgb, #303030 55%, transparent); }
@@ -5180,12 +5157,6 @@ body.prereg-lock { overflow: hidden; }
 /* PM 지시(2026-10-22): /plans — 평면 2장(넓은 화면은 나란히) + 공급금액표 */
 .plans-grid { display: grid; gap: 24px; }
 @media (min-width: 1024px) { .plans-grid { grid-template-columns: 1fr 1fr; } }
-/* 메뉴 8개(평면·분양가 추가): 1200~1439px에서는 간격·글자를 줄여 로고·전화번호와 겹치지 않게 */
-@media (min-width: 1200px) and (max-width: 1439px) {
-  .ak-hd__nav { gap: 10px; font-size: 15px; }
-  .ak-hd__item > a { padding: 0 4px; }
-  .ak-hd__tel { font-size: 22px; }
-}
 /* PM 지시(2026-10-22): 홈 히어로 바로 아래 「평면도 · 공급금액」 배너 — A 톤(짙은 초록·크림 글자·금색 버튼) */
 .plans-banner-wrap { padding: 40px 20px; background: #fff; scroll-margin-top: 100px; }
 .plans-banner {
@@ -6138,7 +6109,7 @@ body.prereg-lock { overflow: hidden; }
 @media (max-width: 768px) {
   .vr-cta, .vr-gold { width: 100%; }
   .vr-hero { padding-top: 28px; }
-  body:has(.vr) .ak-mbar { display: none; }
+  body:has(.vr) .ak-mbar { display: none !important; }
   html:has(.vr) { scroll-padding-bottom: 96px; }
   body:has(.vr) { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   .vr-dock {
@@ -6162,3 +6133,5 @@ body.prereg-lock { overflow: hidden; }
 
 /* ARK-1222-WEBFIX D2: 히어로 SCROLL 라벨 10px → 11px */
 .om .om-hero__scroll_label, .om--stage .om-hero__scroll_label { font-size: 11px; }
+/* 비교표: 휴대폰에서도 옆으로 밀지 않고 두 상품이 한 화면에 */
+@media (max-width:767px){.cmp-scroll{overflow:visible!important}.cmp-scroll .ak-tbl{min-width:0!important;width:100%!important;table-layout:fixed}.cmp-scroll .ak-tbl :is(th,td){white-space:normal!important;min-width:0!important;width:auto!important;padding:10px 6px 10px 0!important;font-size:13px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;position:static!important}.cmp-scroll .ak-tbl th:first-child{width:23%!important}}

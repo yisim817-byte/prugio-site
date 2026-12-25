@@ -14,12 +14,24 @@ export type NavItem = {
 
 export const NAV: NavItem[] = [
   {
+    label: "오피스텔",
+    en: "OFFICETEL",
+    href: "/officetel",
+    children: [
+      { label: "오피스텔 금액 · 평면", href: "/officetel" },
+      { label: "유닛 사진", href: "/unit" },
+      { label: "높이별 주변 전경", href: "/view" },
+      { label: "아파트와 비교", href: "/compare" },
+    ],
+  },
+  {
     label: "사업안내",
     en: "OVERVIEW",
     href: "/overview",
     children: [
       { label: "사업개요", href: "/overview" },
       { label: "히스토리", href: "/brand" },
+      { label: "프리미엄", href: "/premium" },
       { label: "오시는길", href: "/contact" },
     ],
   },
@@ -29,13 +41,7 @@ export const NAV: NavItem[] = [
     href: "/location",
     children: [{ label: "입지환경", href: "/location" }],
   },
-  {
-    label: "프리미엄",
-    en: "PREMIUM",
-    href: "/premium",
-    children: [{ label: "프리미엄", href: "/premium" }],
-  },
-  // PM 지시(2026-10-22): 평면도·공급금액을 한 페이지에서 바로 찾도록 최상위 메뉴
+  // PM 지시(2026-10-22): 평면도·공급금액 한 페이지
   { label: "평면·분양가", en: "PLANS", href: "/plans" },
   {
     label: "청약안내",
@@ -46,9 +52,6 @@ export const NAV: NavItem[] = [
       { label: "특별공급 안내", href: "/docspecial" },
       { label: "일반공급 안내", href: "/docnormal" },
       { label: "103㎡B 계약 안내", href: "/103b" },
-      { label: "아파트 vs 오피스텔 비교", href: "/compare" },
-      // 오피스텔 상세(987실·8타입): 타입별 평면·층별 공급금액·납부일정·유상옵션. 상단 1단 메뉴는 폭이 꽉 차 하위 메뉴로 둔다.
-      { label: "오피스텔 공급금액·평면·옵션", href: "/officetel" },
     ],
   },
   {
@@ -61,7 +64,14 @@ export const NAV: NavItem[] = [
   },
   // 작업지시서 13: 모델하우스 방문예약 전용 페이지
   { label: "견본주택 안내", en: "MODEL HOUSE", href: "/event" },
-  { label: "방문예약", en: "VISIT", href: "/visit" },
+  {
+    label: "방문예약",
+    en: "VISIT",
+    href: "/visit",
+    children: [
+      { label: "방문예약", href: "/visit" },
+    ],
+  },
 ];
 
 export const OVERVIEW_ROWS: [string, string][] = [

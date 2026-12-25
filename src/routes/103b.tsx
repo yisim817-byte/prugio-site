@@ -1,4 +1,3 @@
-import { AptClosed } from "@/ark1225/frame";
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/layout";
 import { SEO_ORIGIN } from "@/data/seo";
@@ -50,7 +49,6 @@ function Page() {
         {/* 작업지시서 35 · ARK-1222-WEBFIX C4: 지금 안내만(예전 참여의향서 안내 컴포넌트는 두고 렌더하지 않는다) */}
         <B103Now />
       </div>
-      <AptClosed />
     </Shell>
   );
 }

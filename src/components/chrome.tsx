@@ -79,9 +79,6 @@ export function Header() {
                 </div>
               );
             })}
-            <Link to="/officetel" onClick={() => setOpen(false)}>
-              오피스텔 공급금액·평면
-            </Link>
             <Link to="/commercial" className="ak-hd__commercial" onClick={() => setOpen(false)}>
               근린생활시설 점포·분양가
             </Link>
@@ -141,7 +138,7 @@ export function MobileBar() {
   return (
     <nav className="ak-mbar" aria-label="빠른 연결">
       <a href={PROJECT_PHONE_TEL}>전화상담 {PROJECT_PHONE_DISPLAY}</a>
-      <a href={PROJECT_PHONE_TEL}>전화로 방문예약</a>
+      <a href="/visit">방문예약 신청</a>
     </nav>
   );
 }
