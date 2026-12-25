@@ -85,7 +85,7 @@ body{padding-bottom:0!important}
   .ax-hd__n>div:hover .ax-hd__s,.ax-hd__n>div:focus-within .ax-hd__s{visibility:visible;opacity:1}
   .ax-hd__s a{display:flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
   .ax-hd__s a:hover{text-decoration:underline;text-underline-offset:5px}
-  .ax-hd__t{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ax-hd__t{display:block;line-height:44px;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .ax-hd__m,.ax-menu,.ax-bar{display:none}
 }
 @media (prefers-reduced-motion:reduce){.nx *,.ax-hd *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
