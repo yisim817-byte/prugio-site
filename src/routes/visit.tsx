@@ -97,6 +97,7 @@ function PhoneVisit() {
           <div className="ak-wrap">
             <p className="vr-kicker">MODEL HOUSE RESERVATION</p>
             <h1>견본주택 방문예약</h1>
+            <ReserveNotice />
             <p className="vr-lead">온라인 신청 또는 전화({PROJECT_PHONE_DISPLAY})로 방문예약하실 수 있습니다.</p>
             <div className="vr-actions">
               <a className="vr-cta" href="#visit-form">온라인 방문예약 ↓</a>
@@ -107,7 +108,6 @@ function PhoneVisit() {
         </header>
 
         <div className="ak-wrap vr-body">
-          <ReserveNotice />
           <VisitApplyForm />
 
           <section className="vr-benefit" aria-labelledby="vr-benefit-title">

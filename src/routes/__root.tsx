@@ -69,7 +69,7 @@ export const Route = createRootRoute({
         <script id="ark1226-data" type="application/json" dangerouslySetInnerHTML={{ __html: clientData() }} />
         <script src="/ark1226.js?v=20261227a" defer />
         <script src="/ark-popup-wo30.js?v=20261227a" data-phone="1533-9014" data-visit="on" defer />
-        <script src="/plan-open-bar.js?v=20261227a" data-mode="staff" data-phone="1533-9014" data-visit="on" defer />
+        <script src="/plan-open-bar.js?v=20261227b" data-mode="staff" data-phone="1533-9014" data-visit="on" defer />
       </body>
     </html>
   ),

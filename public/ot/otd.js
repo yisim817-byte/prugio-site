@@ -169,7 +169,7 @@
         '<h2 id="otd-h" class="otd-h2">청라 아크원 푸르지오 오피스텔</h2>' +
         '<p class="otd-lead">총 987실 · 8개 타입 · 전용 105㎡ · 121㎡ · 136㎡ (301·302·303동, 지상 2~49층)</p>' +
         '<ol class="otd-sched">' +
-        '<li><b>계약</b><span data-fc="now">' + (window.ARK1226 ? window.ARK1226.fc("now") : "선착순 분양 중") + '</span><em>청약통장 없이 · 만 19세 이상</em></li>' +
+        '<li><b>계약</b><span data-fc="now">' + (window.ARK1226 ? window.ARK1226.fc("now") : "선착순 분양 중") + '</span><em>청약통장 없이 계약</em></li>' +
         '<li><b>상담</b><span>방문 상담 후 계약</span><em>계약 가능한 타입 · 호실은 방문 상담 때 안내</em></li>' +
         '<li><b>방문</b><span>방문예약</span><em>견본주택 방문은 반드시 예약 후</em></li>' +
         "</ol>" +
