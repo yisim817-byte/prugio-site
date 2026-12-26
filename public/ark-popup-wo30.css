@@ -80,3 +80,6 @@ html.akp-open{overflow:hidden}
 /* ARK-1226-MAGIC: 마술학교 카드가 빠져 3장이 되면 휴대폰은 셋째 장을 가운데, PC는 3열로 */
 @media (max-width:1179.98px){.akp[data-n="3"] .akp-list>li:last-child{grid-column:1/-1;justify-self:center}}
 @media (min-width:1180px){.akp[data-n="3"] .akp-list{grid-template-columns:repeat(3,var(--cw))}}
+/* ARK-1226-FIRSTCOME: 행사가 모두 끝나 2장이면 PC도 2열. 선착순 시작 전(긴 문구)에는 타일 글자를 줄인다 */
+@media (min-width:1180px){.akp[data-n="2"] .akp-list{grid-template-columns:repeat(2,var(--cw))}}
+.g-art .g-fc{font-size:26px}html[data-fc-stage="before"] .g-art .g-fc{font-size:17px}

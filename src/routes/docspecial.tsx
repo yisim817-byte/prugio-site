@@ -1,3 +1,4 @@
+import { ClosedNotice } from "@/ark1226/ui";
 import { createFileRoute } from "@tanstack/react-router";
 import { NoticeSpecial } from "@/components/notice-sections";
 import { Nb } from "@/components/chrome";
@@ -23,6 +24,7 @@ function Page() {
   return (
     <Shell>
       <SubHero en="INFORMATION" title="특별공급 안내" crumbs="청약안내 / 특별공급 안내" />
+      <ClosedNotice />
       <NoticeSpecial />
       <article className="ak-wrap ak-page">
         <div className="ak-cols">

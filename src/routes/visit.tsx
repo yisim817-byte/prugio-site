@@ -1,5 +1,6 @@
 import { useId, useState, type FormEvent } from "react";
-import { aptMode } from "@/lib/sales-state";
+import { ReserveNotice } from "@/ark1226/ui";
+import { fc } from "@/ark1226/state";
 import { createFileRoute } from "@tanstack/react-router";
 import { Photo, Shell } from "@/components/layout";
 import { PLACES, PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
@@ -9,24 +10,24 @@ import { trackFunnel } from "@/lib/funnel-client";
 
 // 작업지시서 32: /visit 상세페이지에 이름·휴대폰 신청폼을 더한다. 전화 예약 안내와 약도는 유지한다.
 const TITLE = `견본주택 방문예약 | 청라 아크원 푸르지오 ${PROJECT_PHONE_DISPLAY}`;
-const DESCRIPTION = "청라 아크원 푸르지오 견본주택 방문은 사전 예약제입니다. 온라인 신청 또는 1533-9014 전화로 방문예약하실 수 있습니다.";
+const DESCRIPTION = "청라 아크원 푸르지오 견본주택 방문은 반드시 방문예약 후 가능합니다. 온라인 신청 또는 1533-9014 전화로 방문예약하실 수 있습니다.";
 const URL = `${SEO_ORIGIN}/visit`;
 const RRN = /(\d{6}\s*-?\s*[1-8]\d{6})|(\d{13})/;
 
 const FAQ = [
   { q: "온라인으로도 방문예약이 되나요?", a: `네. 이 페이지에서 이름과 휴대폰번호로 신청하시면 ${PROJECT_PHONE_DISPLAY}에서 연락드려 방문 일시를 안내해 드립니다. 전화(${PROJECT_PHONE_DISPLAY})로도 예약하실 수 있습니다.` },
-  { q: "예약 없이 방문해도 되나요?", a: `견본주택 방문은 사전 예약제입니다. 방문 전 ${PROJECT_PHONE_DISPLAY}로 예약해 주세요.` },
-  { q: "스타벅스 커피 쿠폰은 어떻게 받나요?", a: `방문고객등록 후 모델하우스를 방문하시면 스타벅스 커피 쿠폰을 증정합니다. 쿠폰 지급 조건은 ${PROJECT_PHONE_DISPLAY}로 확인해 주세요.` },
-  { q: "방문고객등록이 청약 신청인가요?", a: "아닙니다. 방문고객등록은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다. 청약은 한국부동산원 청약홈에서 신청합니다." },
+  { q: "예약 없이 방문해도 되나요?", a: `견본주택 방문은 반드시 방문예약 후 가능합니다. 방문 전 ${PROJECT_PHONE_DISPLAY}로 예약해 주세요.` },
+  { q: "스타벅스 커피 쿠폰은 어떻게 받나요?", a: `방문예약 후 모델하우스를 방문하시면 스타벅스 커피 쿠폰을 증정합니다. 쿠폰 지급 조건은 ${PROJECT_PHONE_DISPLAY}로 확인해 주세요.` },
+  { q: "방문예약이 청약 신청인가요?", a: "아닙니다. 방문예약은 견본주택 방문 일시를 정하는 절차입니다. 청약 일정은 종료됐고 잔여 세대를 선착순으로 분양합니다." },
   { q: "어떤 상품을 상담받을 수 있나요?", a: "아파트, 오피스텔, 상업시설을 상담받으실 수 있습니다. 예약 전화 때 관심 상품을 말씀해 주세요." },
 ] as const;
 
-// ARK-1222-WEBFIX: 지금 일정만(지난 일정 삭제). 12.27부터 선착순 줄은 「계약 상담」으로.
+// 판매 상태는 src/ark1226/state.ts 값만 쓴다.
 function schedule(): ReadonlyArray<readonly [string, string]> {
-  const apt = aptMode();
   return [
-    ["아파트 103㎡B · 오피스텔 · 상업시설", "지금 계약 가능"],
-    apt === "fcfs" ? ["아파트 84㎡ · 103㎡A 선착순 계약", "12.26(토) 예정"] : apt === "all" ? ["아파트 전 타입", "지금 계약 가능"] : ["아파트 84㎡ · 103㎡A", "계약 상담"],
+    ["아파트 84㎡ · 103㎡ 잔여 세대 전 타입", fc()],
+    ["오피스텔 105㎡ · 121㎡ · 136㎡", fc()],
+    ["상업시설 아크원 43 · 피크원 53개 점포", fc()],
   ];
 }
 
@@ -96,23 +97,24 @@ function PhoneVisit() {
           <div className="ak-wrap">
             <p className="vr-kicker">MODEL HOUSE RESERVATION</p>
             <h1>견본주택 방문예약</h1>
-            <p className="vr-lead">견본주택 방문은 사전 예약제입니다. 온라인 신청 또는 전화({PROJECT_PHONE_DISPLAY})로 방문예약하실 수 있습니다.</p>
+            <p className="vr-lead">온라인 신청 또는 전화({PROJECT_PHONE_DISPLAY})로 방문예약하실 수 있습니다.</p>
             <div className="vr-actions">
-              <a className="vr-cta" href="#visit-form">온라인 방문예약 신청 ↓</a>
-              <a className="vr-cta vr-cta--line" href={PROJECT_PHONE_TEL}>전화로 방문예약 {PROJECT_PHONE_DISPLAY}</a>
+              <a className="vr-cta" href="#visit-form">온라인 방문예약 ↓</a>
+              <a className="vr-cta vr-cta--line" href={PROJECT_PHONE_TEL}>전화 예약 {PROJECT_PHONE_DISPLAY}</a>
             </div>
             <p className="vr-fine">상담 가능 시간은 전화로 안내해 드립니다.</p>
           </div>
         </header>
 
         <div className="ak-wrap vr-body">
+          <ReserveNotice />
           <VisitApplyForm />
 
           <section className="vr-benefit" aria-labelledby="vr-benefit-title">
             <h2 id="vr-benefit-title">방문 혜택</h2>
-            <p className="vr-benefit__body">방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
+            <p className="vr-benefit__body">방문예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
             <p className="vr-note">※ 쿠폰 지급 조건은 {PROJECT_PHONE_DISPLAY}로 확인해 주세요.</p>
-            <p className="vr-note">※ 방문고객등록은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
+            <p className="vr-note">※ 방문예약은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
           </section>
 
           <section aria-labelledby="vr-steps-title">
@@ -139,50 +141,49 @@ function PhoneVisit() {
           <section aria-labelledby="vr-products-title">
             <h2 id="vr-products-title">상담 가능 상품</h2>
             <div className="vr-cards">
-              <a className="vr-card" href="/plans">
+              <a className="vr-card" href="/officetel">
                 <strong>오피스텔</strong>
-                <p>987실 · 전용 105㎡·121㎡·136㎡ · 지금 계약 가능</p>
+                <p>총 987실 · 전용 105㎡·121㎡·136㎡ · 선착순 분양</p>
               </a>
-              <a className="vr-card" href="/103b">
+              <a className="vr-card" href="/plans">
                 <strong>아파트</strong>
-                <p>868세대 · 전용 84㎡·103㎡ · 103㎡B 선착순 안내</p>
+                <p>잔여 세대 전 타입 · 전용 84㎡·103㎡ · 선착순 분양</p>
               </a>
               <a className="vr-card" href="/commercial">
                 <strong>상업시설</strong>
-                <p>아크원 43 · 피크원 53개 점포 · 1~2층 근린생활시설</p>
+                <p>아크원 43 · 피크원 53개 점포 · 1~2층 · 선착순 분양</p>
               </a>
             </div>
             <p className="vr-more"><a href="/compare">아파트 vs 오피스텔 비교 보기 ›</a></p>
           </section>
 
           <section aria-labelledby="vr-schedule-title">
-            <h2 id="vr-schedule-title">방문 전 확인하실 일정</h2>
+            <h2 id="vr-schedule-title">판매 상태</h2>
             <table className="vr-table">
-              <caption>방문 전 확인하실 일정</caption>
+              <caption>판매 상태</caption>
               <thead>
                 <tr>
                   <th scope="col">구분</th>
-                  <th scope="col">일정</th>
+                  <th scope="col">상태</th>
                 </tr>
               </thead>
               <tbody>
                 {schedule().map(([name, when]) => (
                   <tr key={name}>
                     <th scope="row">{name}</th>
-                    <td>{when}</td>
+                    <td data-fc="now" suppressHydrationWarning>{when}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="vr-note">※ 일정은 사업주체 사정에 따라 변경될 수 있으며, 입주자모집공고문이 우선합니다. 최신 일정은 {PROJECT_PHONE_DISPLAY}로 확인해 주세요.</p>
+            <p className="vr-note">※ 계약 가능한 동 · 호 · 호실 · 점포는 방문 상담 때 안내합니다. 문의는 {PROJECT_PHONE_DISPLAY}로 확인해 주세요.</p>
           </section>
 
           <section aria-labelledby="vr-check-title">
             <h2 id="vr-check-title">방문 전 알아두시면 좋은 점</h2>
             <ul className="vr-checks">
               <li>관심 상품과 희망 평형을 예약 전화 때 말씀해 주시면 상담이 빠릅니다.</li>
-              <li>청약 자격 상담이 필요하시면 세대 구성과 주택 소유 여부를 미리 확인해 오세요.</li>
-              <li>예약 시간 변경·취소도 {PROJECT_PHONE_DISPLAY}로 연락해 주세요.</li>
+                            <li>예약 시간 변경·취소도 {PROJECT_PHONE_DISPLAY}로 연락해 주세요.</li>
             </ul>
           </section>
 
@@ -213,12 +214,12 @@ function PhoneVisit() {
 
         <section className="vr-band" aria-label="전화 예약">
           <div className="ak-wrap">
-            <p>견본주택 방문은 사전 예약제입니다</p>
-            <a className="vr-gold" href={PROJECT_PHONE_TEL}>전화로 방문예약 {PROJECT_PHONE_DISPLAY}</a>
+            <p>견본주택 방문은 반드시 방문예약 후 가능합니다</p>
+            <a className="vr-gold" href={PROJECT_PHONE_TEL}>전화 예약 {PROJECT_PHONE_DISPLAY}</a>
           </div>
         </section>
       </article>
-      <a className="vr-dock" href={PROJECT_PHONE_TEL}>전화로 방문예약 {PROJECT_PHONE_DISPLAY}</a>
+      <a className="vr-dock" href={PROJECT_PHONE_TEL}>전화 예약 {PROJECT_PHONE_DISPLAY}</a>
     </Shell>
   );
 }
@@ -353,7 +354,7 @@ function VisitApplyForm() {
         </div>
       ) : (
         <form className="vr-form" onSubmit={submit} onFocusCapture={() => trackFunnel("form_start", "visit")} noValidate aria-label="온라인 방문예약 신청" aria-busy={pending} data-visit-form="1">
-          <h2 id="vr-form-title">온라인 방문예약 신청</h2>
+          <h2 id="vr-form-title">온라인 방문예약</h2>
           <p className="vr-form__lead">이름과 휴대폰번호만 남겨 주시면 {PROJECT_PHONE_DISPLAY}에서 방문 일시를 안내해 드립니다.</p>
           <input className="vr-hp" type="text" name="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(event) => setHp(event.target.value)} />
           <div className="vr-field">
@@ -429,7 +430,7 @@ function VisitApplyForm() {
             ) : null}
             {consentError ? <p className="vr-err" role="alert">{consentError}</p> : null}
           </div>
-          <button type="submit" disabled={pending}>{pending ? "접수 중…" : "방문예약 신청"}</button>
+          <button type="submit" disabled={pending}>{pending ? "접수 중…" : "방문예약"}</button>
           {formError ? <p className="vr-err" role="alert">{formError}</p> : null}
           <p className="vr-fine">방문예약 신청은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
         </form>

@@ -1,3 +1,4 @@
+import { fc } from "@/ark1226/state";
 import { useEffect, useState } from "react";
 import { PhaseBand } from "@/components/phase-band";
 import { Footer, Header, MobileBar } from "@/components/chrome";
@@ -95,7 +96,7 @@ const PAGE_DESCRIPTION: Record<string, string> = {
   "특별공급 안내": "특별공급 안내. 자격과 일정은 입주자모집공고를 따릅니다.",
   "일반공급 안내": "일반공급 안내. 자격과 일정은 입주자모집공고를 따릅니다.",
   언론보도: "청라 아크원 푸르지오 관련 언론 기사 목록.",
-  "상가·오피스텔 사전등록 이벤트": "이벤트 조건 안내. 등록만으로 지급되지 않습니다.",
+  "상가·오피스텔 관심고객등록 이벤트": "이벤트 조건 안내. 등록만으로 지급되지 않습니다.",
   개인정보처리방침: "개인정보 처리방침.",
   "접수 관리": "운영자 접수 확인 화면.",
   "관리자 로그인": "운영자 로그인.",
@@ -159,9 +160,9 @@ function homeOfferList() {
     "@type": "ItemList",
     name: "청라 아크원 푸르지오 상담 상품",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "오피스텔", description: "987실. 전용 105㎡·121㎡·136㎡. 지금 계약 가능.", url: `${SEO_ORIGIN}/officetel` },
-      { "@type": "ListItem", position: 2, name: "상가", description: "근린생활시설 1~2층 96개 점포. 계약 진행.", url: `${SEO_ORIGIN}/commercial` },
-      { "@type": "ListItem", position: 3, name: "아파트", description: "868세대. 전용 84㎡·103㎡.", url: `${SEO_ORIGIN}/plans` },
+      { "@type": "ListItem", position: 1, name: "오피스텔", description: `총 987실. 전용 105㎡·121㎡·136㎡. ${fc()}.`, url: `${SEO_ORIGIN}/officetel` },
+      { "@type": "ListItem", position: 2, name: "상가", description: `근린생활시설 1~2층 총 96개 점포. ${fc()}.`, url: `${SEO_ORIGIN}/commercial` },
+      { "@type": "ListItem", position: 3, name: "아파트", description: `잔여 세대 전 타입. 전용 84㎡·103㎡. ${fc()}.`, url: `${SEO_ORIGIN}/plans` },
     ],
   };
 }
@@ -182,7 +183,7 @@ function pageJsonLd(name: string, description: string, url: string, path: string
       address: { "@type": "PostalAddress", addressCountry: "KR", addressRegion: "인천광역시", addressLocality: "서해구", streetAddress: "청라동 86-1번지 (청라국제도시 M5블록)" },
       additionalProperty: [
         { "@type": "PropertyValue", name: "아파트", value: "868세대 · 전용 84㎡·103㎡" },
-        { "@type": "PropertyValue", name: "오피스텔", value: "987실 · 전용 105㎡·121㎡·136㎡" },
+        { "@type": "PropertyValue", name: "오피스텔", value: "총 987실 · 전용 105㎡·121㎡·136㎡" },
         { "@type": "PropertyValue", name: "근린생활시설", value: "1~2층" }
       ] }
   ] };

@@ -30,7 +30,7 @@ export const UNIT_NOTE = "견본주택 유닛은 유상옵션이 적용된 모�
 export const VIEW_NOTE = "공식 항공 촬영 · 단지가 지어지기 전 모습 · 조망은 동 · 호 · 층 · 향에 따라 다름";
 export const LOAN_NOTE = "중도금 대출은 무이자 조건 융자알선 예정(변경될 수 있음)";
 export const OPTION_NOTE = "부가가치세 포함 · 그 밖의 옵션은 상담 때 안내";
-export const COUPON = "방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정";
+export const COUPON = "방문예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정";
 
 export const FLOORS = [20, 30, 40] as const;
 export const SIDES = [

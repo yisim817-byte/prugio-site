@@ -1,14 +1,13 @@
 /* landing-v1.js — 청라 아크원 푸르지오 메인 랜딩 v1 (작업지시서 33, 20261129 · ARK-1222-WEBFIX 20261222)
    · 이 파일은 고치지 말고 그대로 복사합니다. 문구·날짜를 바꿀 때는 새 작업지시서로만 바꿉니다.
-   · 하는 일: 기준일·D-day, 날짜별 문구 전환(data-lv1-on / data-lv1-hi), 타입 탭, 등장 모션,
+   · 하는 일: 기준일, 날짜별 문구 전환(data-lv1-on / data-lv1-hi), 타입 탭, 등장 모션,
      우측 챕터 내비, 고정 요소(챕터 내비·모바일 하단바)를 body 로 옮기기, 버튼 클릭 측정.
    · 정적 사이트: <div id="lv1"> 가 있으면 문서가 준비될 때 스스로 시작합니다.
    · React 사이트: data-lv1-host 안에 있으면 스스로 시작하지 않습니다. 컴포넌트가 LV1.init / LV1.destroy 를 부릅니다. */
 (function () {
   "use strict";
   if (window.LV1) return;
-  var VER = "20261222";
-  var FCFS = "2026-12-26";
+  var VER = "20261227";
   var ASSET = "/landing-v1/img/";
   var T = {
     "84A": { u: "248세대", a: "84.9443㎡", l: "3·5호 · 남동·남서", s: "판상형", p: "8억 3,780만~9억 2,070만원", on: ["3", "5"] },
@@ -36,7 +35,7 @@
     var h = location.hostname;
     if (location.protocol === "file:" || h === "localhost" || h === "127.0.0.1" || /\.vercel\.app$/.test(h)) {
       var q = new URLSearchParams(location.search).get("lv1date");
-      if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+      if (q && /^\d{4}-\d{2}-\d{2}/.test(q)) return q.slice(0, 10);
     }
     var k = new Date(Date.now() + 9 * 3600e3);
     return k.getUTCFullYear() + "-" + pad(k.getUTCMonth() + 1) + "-" + pad(k.getUTCDate());
@@ -46,10 +45,6 @@
     var p = String(spec).split("~");
     var from = (p[0] || "").trim(), to = (p.length > 1 ? p[1] : p[0] || "").trim();
     return (!from || d >= from) && (!to || d <= to);
-  }
-  function days(a, b) {
-    var x = a.split("-"), y = b.split("-");
-    return Math.round((Date.UTC(+y[0], y[1] - 1, +y[2]) - Date.UTC(+x[0], x[1] - 1, +x[2])) / 864e5);
   }
   function all(scope, sel) { return Array.prototype.slice.call(scope.querySelectorAll(sel)); }
 
@@ -75,7 +70,6 @@
     html.classList.add("lv1-js", "lv1-on");
     var d = today();
     root.setAttribute("data-lv1-today", d);
-    var APT = html.getAttribute("data-apt-all") === "1" ? "all" : d <= FCFS ? "fcfs" : "consult";
 
     /* 고정 요소를 body 로 옮긴다(사이트의 transform·overflow 영향을 받지 않게) */
     var portal = document.createElement("div");
@@ -94,23 +88,9 @@
     scopes.forEach(function (sc) {
       all(sc, "[data-lv1-on]").forEach(function (e) { e.classList.toggle("lv1-off", !inRange(e.getAttribute("data-lv1-on"), d)); });
       all(sc, "[data-lv1-hi]").forEach(function (e) { e.classList.toggle("lv1-hi", inRange(e.getAttribute("data-lv1-hi"), d)); });
-      // ARK-1222-WEBFIX 3절 스위치: <html data-apt-all="1"> 이면 선착순(fcfs) 요소를 내리고 그 뒤(post) 요소를 올린다.
-      all(sc, "[data-lv1-apt]").forEach(function (e) {
-        var off = (e.getAttribute("data-lv1-apt") === "fcfs") !== (APT === "fcfs") || (e.hasAttribute("data-lv1-on") && !inRange(e.getAttribute("data-lv1-on"), d));
-        e.classList.toggle("lv1-off", off);
-      });
     });
     var stamp = root.querySelector("#lv1-stamp");
-    if (stamp) { var p = d.split("-"); stamp.textContent = p[0] + "." + (+p[1]) + "." + (+p[2]); }
-    var dd = days(d, FCFS);
-    scopes.forEach(function (sc) {
-      all(sc, ".lv1-dday").forEach(function (e) {
-        if (dd > 0) { e.textContent = "D-" + dd; e.classList.remove("lv1-off"); }
-        else if (dd === 0) { e.textContent = "D-DAY"; e.classList.remove("lv1-off"); }
-        else e.classList.add("lv1-off");
-      });
-    });
-
+    if (stamp) { var p = (d < "2026-12-27" ? "2026-12-27" : d).split("-"); stamp.textContent = p[0] + "." + (+p[1]) + "." + (+p[2]); }
     /* 타입 탭 */
     var tabs = all(root, ".lv1-tab");
     function pick(k, focus) {

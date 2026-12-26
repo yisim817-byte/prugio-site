@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { APT_ALL_TYPES_NOW } from "@/lib/sales-switch";
+import { clientData } from "@/ark1226/state";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
@@ -55,7 +55,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: () => (
-    <html lang="ko" translate="no" className="notranslate" data-apt-all={APT_ALL_TYPES_NOW ? "1" : undefined} suppressHydrationWarning>
+    <html lang="ko" translate="no" className="notranslate" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -65,8 +65,11 @@ export const Route = createRootRoute({
           <Outlet />
         </AuthProvider>
         <Scripts />
-        <script src="/ark-popup-wo30.js" data-phone="1533-9014" data-visit="on" defer />
-        <script src="/plan-open-bar.js" data-mode="staff" data-phone="1533-9014" data-visit="on" defer />
+        {/* 판매 상태 · 행사 목록(src/ark1226)을 정적 스크립트에 넘긴다 */}
+        <script id="ark1226-data" type="application/json" dangerouslySetInnerHTML={{ __html: clientData() }} />
+        <script src="/ark1226.js?v=20261227a" defer />
+        <script src="/ark-popup-wo30.js?v=20261227a" data-phone="1533-9014" data-visit="on" defer />
+        <script src="/plan-open-bar.js?v=20261227a" data-mode="staff" data-phone="1533-9014" data-visit="on" defer />
       </body>
     </html>
   ),

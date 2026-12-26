@@ -373,3 +373,26 @@ html:has(#lv1) .quick-mo,html:has(#lv1) nav.mbar,html:has(#lv1) .mobile-cta,html
 .lv1.lv1.lv1.lv1 .lv1-otp dd{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.04em;white-space:nowrap}
 .lv1.lv1.lv1.lv1 .lv1-otp p{font-size:14px;color:rgba(255,255,255,.72);margin-top:12px}
 @media (max-width:860px){.lv1.lv1.lv1.lv1 .lv1-otp{padding:22px 18px}.lv1.lv1.lv1.lv1 .lv1-otp dl{display:block}.lv1.lv1.lv1.lv1 .lv1-otp dd{font-size:17px}.lv1.lv1.lv1.lv1 .lv1-otp dt{font-size:16px}}
+/* ARK-1226-FIRSTCOME: 판매 현황 3칸 · 예약 구역 제목/행사 목록 · 아파트 구역 작은 링크 */
+.lv1.lv1.lv1.lv1 .lv1-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1080px;margin-left:auto;margin-right:auto}
+@media (max-width:1100px){.lv1.lv1.lv1.lv1 .lv1-cards{grid-template-columns:repeat(3,minmax(260px,1fr));gap:16px;max-width:none;margin-left:-24px;margin-right:-24px}}
+@media (max-width:768px){.lv1.lv1.lv1.lv1 .lv1-cards{grid-template-columns:repeat(3,78vw);gap:12px;margin-left:-20px;margin-right:-20px}}
+.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge{right:24px;top:24px}
+@media (max-width:768px){.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge{right:12px;top:12px}}
+.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge span{display:block}
+html[data-fc-stage="before"] .lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge{font-size:13px}
+.lv1.lv1.lv1.lv1 .lv1-more{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;font-size:14px}
+.lv1.lv1.lv1.lv1 .lv1-more a{color:rgba(255,255,255,.78);border-bottom:1px solid rgba(255,255,255,.35);padding:8px 0}
+.lv1.lv1.lv1.lv1 .lv1-fc-band .lv1-ttl{color:#fff;text-shadow:0 1px 14px rgba(8,18,40,.55)}
+.lv1.lv1.lv1.lv1 .lv1-fc-band .lv1-ttl em{color:#F6BFCD}
+.lv1.lv1.lv1.lv1 .lv1-fc-top{grid-template-columns:1fr}
+.lv1.lv1.lv1.lv1 .lv1-fc-top .lv1-lead b{color:var(--ink)}
+.lv1.lv1.lv1.lv1 .lv1-evwrap{margin-top:44px;max-width:760px}
+.lv1.lv1.lv1.lv1 .lv1-evwrap[hidden]{display:none}
+.lv1.lv1.lv1.lv1 .lv1-evs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lv1.lv1.lv1.lv1 .lv1-evs li{list-style:none;display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.lv1.lv1.lv1.lv1 .lv1-evs b{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:-.03em;color:#8a6420}
+.lv1.lv1.lv1.lv1 .lv1-evs strong{display:block;font-size:19px;letter-spacing:-.03em;color:var(--ink)}
+.lv1.lv1.lv1.lv1 .lv1-evs span{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
+.lv1.lv1.lv1.lv1 .lv1-evwrap .lv1-note{margin-top:16px}
+@media (max-width:768px){.lv1.lv1.lv1.lv1 .lv1-evs li{grid-template-columns:118px 1fr;gap:12px}.lv1.lv1.lv1.lv1 .lv1-evs b{font-size:17px}.lv1.lv1.lv1.lv1 .lv1-evs strong{font-size:17px}}

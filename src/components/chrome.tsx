@@ -13,7 +13,7 @@ import { SEO_FAQS, SEO_PAGES } from "@/data/seo";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  // 작업지시서 13: 헤더는 아크원푸르지오.site(A)와 같은 모양 — 사전고객등록·방문예약도 메뉴 글자로 둔다(버튼 없음).
+  // 작업지시서 13: 헤더는 아크원푸르지오.site(A)와 같은 모양 — 관심고객등록·방문예약도 메뉴 글자로 둔다(버튼 없음).
   const menu = NAV;
   return (
     <header className="ak-hd">
@@ -119,7 +119,7 @@ export function Footer() {
           </dl>
           <div className="ak-ft__links">
             <Link to="/privacy">개인정보처리방침</Link>
-            <a href={PROJECT_PHONE_TEL}>전화로 방문예약</a>
+            <a href="/visit">방문예약</a>
             <Link to="/login" rel="nofollow">관리자 로그인</Link>
           </div>
         </div>
@@ -138,7 +138,7 @@ export function MobileBar() {
   return (
     <nav className="ak-mbar" aria-label="빠른 연결">
       <a href={PROJECT_PHONE_TEL}>전화상담 {PROJECT_PHONE_DISPLAY}</a>
-      <a href="/visit">방문예약 신청</a>
+      <a href="/visit">방문예약</a>
     </nav>
   );
 }

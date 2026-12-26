@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { Footer } from "@/components/chrome";
 import { FunnelBeacon } from "@/components/layout";
+import { Fc } from "@/ark1226/ui";
+import { PRODUCTS, RESERVE } from "@/ark1226/state";
 import { LandingV1 } from "@/components/landing-v1";
 import { NAV, PROJECT_PHONE_DISPLAY as PHONE, PROJECT_PHONE_TEL as TEL } from "@/data/content";
 import "./home-official.css";
@@ -20,7 +22,7 @@ function Header() {
       <nav className="rd-nav" aria-label="주요 메뉴"><a href="/officetel">오피스텔</a><a href="/#location">입지</a><a href="/#products">상품</a><a href="/#brand">브랜드</a></nav>
       <div className="rd-header-actions">
         <a href={TEL} className="rd-header-phone"><Phone /><span>{PHONE}</span></a>
-        <a className="rd-btn rd-btn-gold" href="/visit">방문예약 신청<Arrow /></a>
+        <a className="rd-btn rd-btn-gold" href="/visit">방문예약<Arrow /></a>
         <button type="button" className="rd-menu-toggle" aria-label="전체 메뉴 열기" aria-controls="rd-menu" aria-expanded={open} onClick={() => { menu.current?.showModal(); setOpen(true); }}><span aria-hidden="true">☰</span></button>
       </div>
       <dialog ref={menu} id="rd-menu" className="rd-menu" aria-label="전체 메뉴" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -43,13 +45,13 @@ function Hero() {
         <p className="rd-kicker">INCHEON · CHEONGNA · M5</p>
         <p className="rd-hero-line">청라의 다음 일상을 만나다.</p>
         <h1 id="rd-title">청라 아크원<br /><span>푸르지오</span></h1>
-        <p className="rd-hero-desc">청라국제도시 M5블록, 대우건설 시공.<br />오피스텔 · 상가 · 아파트</p>
-        <p className="rd-hero-presale">오피스텔 · 상가 지금 계약 가능 · 견본주택 방문 사전 예약제</p>
+        <p className="rd-hero-desc">청라국제도시 M5블록, 대우건설 시공.<br />{PRODUCTS}</p>
+        <p className="rd-hero-presale">{PRODUCTS} <Fc /></p>
         <div className="rd-hero-actions">
-          <a className="rd-btn rd-btn-gold" href="/visit">방문예약 신청<Arrow /></a>
+          <a className="rd-btn rd-btn-gold" href="/visit">방문예약<Arrow /></a>
           <a className="rd-hero-tel" href={TEL}><Phone />{PHONE}</a>
         </div>
-        <a className="rd-hero-notice" href="/103b">103㎡B 지금 계약 가능 · 103㎡B 안내 ›</a>
+        <a className="rd-hero-notice" href="/visit">{RESERVE} ›</a>
       </div>
       <div className="rd-hero-bottom"><a href="#lv1-officetel">오피스텔부터 살펴보기 <span aria-hidden="true">↓</span></a><p>CG는 연출이며 실제와 다를 수 있습니다.</p></div>
     </section>

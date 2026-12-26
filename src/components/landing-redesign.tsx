@@ -39,7 +39,7 @@ export function MobileBar({ register }: { register: () => void }) {
 }
 
 export function RegistrationComplete({ message }: { message: string }) {
-  return <div className="rd-form-result" role="status"><p className="rd-kicker">THANK YOU</p><h3>사전등록 완료되었습니다.</h3><p>{message}</p><a className="rd-text-link" href={TEL}>사전고객등록 확인은 대표번호 1533-9014<Arrow /></a></div>;
+  return <div className="rd-form-result" role="status"><p className="rd-kicker">THANK YOU</p><h3>관심고객등록이 완료되었습니다.</h3><p>{message}</p><a className="rd-text-link" href={TEL}>관심고객등록 확인은 대표번호 1533-9014<Arrow /></a></div>;
 }
 
 /** 작업지시서 18: 온라인 등록 일시 폐쇄 중에는 폼 대신 전화 등록 안내를 보인다. 폼 코드는 다시 열 때를 위해 그대로 둔다. */
@@ -53,7 +53,7 @@ function PhoneRegistration() {
     <p className="rd-kicker">방문예약 · 전화 접수</p>
     <h3 id={`${id}-title`}>견본주택 방문예약은 전화로만 받습니다.</h3>
     <a className="rd-btn rd-btn-green rd-submit" href={TEL}>전화로 방문예약 {PHONE}<Phone /></a>
-    <p>전화로 방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
+    <p>전화로 방문예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
   </div>;
 }
 
@@ -91,8 +91,8 @@ function PreRegistrationFormOnline({ product = null }: { product?: Product | nul
     finally { setPending(false); }
   }
   if (success) return <RegistrationComplete message={message} />;
-  return <form className="rd-form" onSubmit={submit} onFocusCapture={() => trackFunnel("form_start", "register")} aria-label="사전고객등록" aria-busy={pending}>
-    <p className="rd-form-context">청라 아크원 푸르지오 사전고객등록</p>
+  return <form className="rd-form" onSubmit={submit} onFocusCapture={() => trackFunnel("form_start", "register")} aria-label="관심고객등록" aria-busy={pending}>
+    <p className="rd-form-context">청라 아크원 푸르지오 관심고객등록</p>
     <p className="rd-presale-note">오피스텔 · 상가 지금 계약 가능</p>
     <fieldset className="rd-product-options"><legend>등록하실 상품 <span>(필수)</span></legend><div>{(["officetel", "commercial", "apt"] as const).map(value => <label key={value}><input type="radio" name="product" value={value} checked={selected === value} onChange={() => setSelected(value)} required />{labels[value]}</label>)}</div></fieldset>
     <div className="rd-field"><label htmlFor={`${id}-name`}>이름</label><input id={`${id}-name`} name="name" type="text" autoComplete="name" required minLength={2} maxLength={20} placeholder="성함을 입력해 주세요" aria-describedby={message ? `${id}-message` : undefined} /></div>
@@ -102,8 +102,8 @@ function PreRegistrationFormOnline({ product = null }: { product?: Product | nul
     <label className="rd-consent"><input type="checkbox" name="age14" required /><span>[필수] 만 14세 이상입니다</span></label>
     <label className="rd-consent"><input type="checkbox" name="consent" required /><span><b>[필수] 개인정보 수집·이용에 동의합니다.</b><span className="rd-consent-copy">문의 1533-9014. 수집 항목·목적·보유기간은 처리방침을 따릅니다.</span> <a href="/privacy" target="_blank" rel="noopener">처리방침</a></span></label>
     {message && <p className={`rd-form-message${preview ? " is-preview" : ""}`} id={`${id}-message`} role={preview ? "status" : "alert"}>{message}</p>}
-    <button className="rd-btn rd-btn-green rd-submit" type="submit" disabled={pending}>{pending ? "접수 확인 중…" : selected === "commercial" ? "상업시설 관심고객등록" : selected ? `${labels[selected]} 사전고객등록` : "사전고객등록"}<Arrow /></button>
-    <p className="rd-form-note">사전고객등록은 청약·계약이나 세대 배정이 아닙니다.</p>
+    <button className="rd-btn rd-btn-green rd-submit" type="submit" disabled={pending}>{pending ? "접수 확인 중…" : selected === "commercial" ? "상업시설 관심고객등록" : selected ? `${labels[selected]} 관심고객등록` : "관심고객등록"}<Arrow /></button>
+    <p className="rd-form-note">관심고객등록은 청약·계약이나 세대 배정이 아닙니다.</p>
   </form>;
 }
 
@@ -161,7 +161,7 @@ export function LandingPage() {
     </div><div className="rd-section-end"><p>상품별 분양가·공급 조건은 최신 공식 공고와 상담으로 확인해 주세요.<br />미확정 일정은 추후 공지합니다.</p><span>사업주체 공식 사업개요 기준</span></div></div></section>
     <section className="rd-brand rd-section" id="brand" aria-labelledby="rd-brand-title"><div className="rd-container"><div className="rd-section-top"><p className="rd-kicker">03 / THE BRAND TOWN</p><span>B1 PEAK-ONE + M5 ARK-ONE</span></div><div className="rd-brand-heading"><h2 id="rd-brand-title">두 블록이 만드는<br />푸르지오 브랜드타운.</h2><p>청라 피크원 푸르지오 B1블록과<br />청라 아크원 푸르지오 M5블록의 만남.</p></div><p className="rd-scale"><span>2,911</span><small>세대·실 합산</small></p><p className="rd-scale-note">기존 홈페이지 기재 기준 · B1 + M5 합산 규모이며, 단일 단지가 아닙니다.</p><div className="rd-brand-facts"><div><span>M5 아크원</span><strong>1,855<small>세대·실</small></strong></div><div><span>건축규모</span><strong>6<small>개 동</small></strong></div><div><span>지하 5층 ~ 지상 최고</span><strong>49<small>층</small></strong></div><div><span>시공</span><strong className="rd-builder">대우건설</strong></div></div><p className="rd-brand-summary">{LANDING_ANSWER}</p><div className="rd-section-end"><a href="/overview">사업개요 자세히 보기 ↗</a><button className="rd-text-link" onClick={() => register()}>브랜드타운 상담 등록<Arrow /></button></div></div></section>
     <section className="rd-faq rd-section" id="faq" aria-labelledby="rd-faq-title"><div className="rd-container rd-faq-grid"><div><p className="rd-kicker">04 / GOOD TO KNOW</p><h2 id="rd-faq-title">궁금한 점부터,<br /><em>명확하게.</em></h2><p>계약 전 확인할 정보를 모았습니다.</p><button className="rd-text-link" onClick={() => register()}>더 궁금한 점 상담하기<Arrow /></button></div><div className="rd-faq-list">{LANDING_FAQS.map((item, i) => <details key={item.q}><summary><span>{String(i + 1).padStart(2, "0")}</span>{item.q}<b aria-hidden="true">+</b></summary><p>{item.a}</p></details>)}</div></div></section>
-    <section className="rd-contact rd-section" id="consult" aria-labelledby="rd-consult-title"><div className="rd-container rd-contact-grid"><div><p className="rd-kicker">05 / YOUR NEXT STEP</p><h2 id="rd-consult-title">청라의 다음 일상,<br /><em>직접 확인하세요.</em></h2><p className="rd-lead">관심을 남겨주시면<br />궁금한 상품을 안내해 드립니다.</p><a className="rd-contact-phone" href={TEL}>{PHONE}<Arrow /></a><p>청라 아크원 푸르지오 상담 대표번호</p><dl className="rd-contact-address"><dt>견본주택</dt><dd><small>견본주택 방문은 사전 예약제입니다. 방문 전 반드시 대표번호로 전화 예약해 주세요.</small></dd></dl><a className="rd-text-link" href="/visit">방문고객등록<Arrow /></a></div><div className="rd-form-panel">{PREREG_ONLINE ? <><h3>사전고객등록</h3><p>상품 선택 후 이름·생년월일 앞 6자리·휴대전화를 입력해 주세요.</p><PreRegistrationForm /></> : <><h3>방문예약</h3><p>견본주택 방문예약은 전화로만 받습니다.</p><a className="rd-btn rd-btn-green rd-submit" href={TEL}>전화로 방문예약 {PHONE}<Phone /></a><p>전화로 방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p></>}</div></div></section>
+    <section className="rd-contact rd-section" id="consult" aria-labelledby="rd-consult-title"><div className="rd-container rd-contact-grid"><div><p className="rd-kicker">05 / YOUR NEXT STEP</p><h2 id="rd-consult-title">청라의 다음 일상,<br /><em>직접 확인하세요.</em></h2><p className="rd-lead">관심을 남겨주시면<br />궁금한 상품을 안내해 드립니다.</p><a className="rd-contact-phone" href={TEL}>{PHONE}<Arrow /></a><p>청라 아크원 푸르지오 상담 대표번호</p><dl className="rd-contact-address"><dt>견본주택</dt><dd><small>견본주택 방문은 사전 예약제입니다. 방문 전 반드시 대표번호로 전화 예약해 주세요.</small></dd></dl><a className="rd-text-link" href="/visit">방문고객등록<Arrow /></a></div><div className="rd-form-panel">{PREREG_ONLINE ? <><h3>관심고객등록</h3><p>상품 선택 후 이름·생년월일 앞 6자리·휴대전화를 입력해 주세요.</p><PreRegistrationForm /></> : <><h3>방문예약</h3><p>견본주택 방문예약은 전화로만 받습니다.</p><a className="rd-btn rd-btn-green rd-submit" href={TEL}>전화로 방문예약 {PHONE}<Phone /></a><p>전화로 방문예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p></>}</div></div></section>
     <aside className="rd-sources rd-container" aria-label="정보 출처와 유의사항"><p>정보 확인 기준일 · 2026.11.14</p><p>사업주체 공식 사업개요 기준</p><p>본 홈페이지에 사용된 CG 및 일러스트, 이미지 등은 소비자의 이해를 돕기 위한 것으로 실제와 다를 수 있습니다. 일부 영상과 연출 이미지는 AI로 제작되었습니다. 개발계획은 변경·지연·취소될 수 있으며 계약 전 주요 내용을 확인하시기 바랍니다.</p></aside>
     </>)}
   </main><SiteMap /><Footer />{LANDING_V1_HOME ? null : <MobileBar register={() => register()} />}<RegistrationDialog open={open} product={product} close={() => setOpen(false)} /></div></>;
@@ -170,5 +170,5 @@ export function LandingPage() {
 export function RegisterPage() {
   const [product, setProduct] = useState<Product | null>(null);
   useEffect(() => { const p = new URLSearchParams(window.location.search).get("product"); if (p === "apt" || p === "officetel" || p === "commercial") setProduct(p); }, []);
-  return <div className="rd rd-register-page"><FunnelBeacon /><Header register={() => document.getElementById("preregistration-form")?.scrollIntoView({ behavior: "smooth" })} /><main className="rd-container rd-section"><div className="rd-contact-grid"><div><p className="rd-kicker">CHEONGNA ARK-ONE PRUGIO</p><h1>사전고객등록</h1><p className="rd-lead">청라 아크원 푸르지오,<br />궁금한 일상에 한 걸음 더 가까이.</p><a className="rd-contact-phone" href={TEL}>{PHONE}</a><p>오피스텔 · 상가 지금 계약 가능</p><a className="rd-text-link" href="/">단지 안내로 돌아가기<Arrow /></a></div><div id="preregistration-form" className="rd-form-panel"><PreRegistrationForm key={product ?? "all"} product={product} /></div></div></main><SiteMap /><Footer /><MobileBar register={() => document.getElementById("preregistration-form")?.scrollIntoView({ behavior: "smooth" })} /></div>;
+  return <div className="rd rd-register-page"><FunnelBeacon /><Header register={() => document.getElementById("preregistration-form")?.scrollIntoView({ behavior: "smooth" })} /><main className="rd-container rd-section"><div className="rd-contact-grid"><div><p className="rd-kicker">CHEONGNA ARK-ONE PRUGIO</p><h1>관심고객등록</h1><p className="rd-lead">청라 아크원 푸르지오,<br />궁금한 일상에 한 걸음 더 가까이.</p><a className="rd-contact-phone" href={TEL}>{PHONE}</a><p>오피스텔 · 상가 지금 계약 가능</p><a className="rd-text-link" href="/">단지 안내로 돌아가기<Arrow /></a></div><div id="preregistration-form" className="rd-form-panel"><PreRegistrationForm key={product ?? "all"} product={product} /></div></div></main><SiteMap /><Footer /><MobileBar register={() => document.getElementById("preregistration-form")?.scrollIntoView({ behavior: "smooth" })} /></div>;
 }

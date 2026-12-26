@@ -20,7 +20,7 @@ declare global {
 
 export const CMD_BASE = "/cm/";
 export const CMD_CSS = `${CMD_BASE}cmd.css?v=4`;
-const CMD_JS = `${CMD_BASE}cmd.js?v=4`;
+const CMD_JS = `${CMD_BASE}cmd.js?v=5`;
 
 let loading: Promise<CmdApi> | null = null;
 
@@ -49,11 +49,11 @@ function loadCmd(): Promise<CmdApi> {
   return loading;
 }
 
-/** registerHref·ctaText: 점포 패널 버튼의 링크와 문구(기본 "/register?product=commercial" · "상담 신청"). */
+/** registerHref·ctaText: 점포 패널 버튼의 링크와 문구(기본 "/visit" · "방문예약"). */
 export function CmDetail({
   headerSelector,
-  registerHref = "/register?product=commercial",
-  ctaText = "상담 신청",
+  registerHref = "/visit",
+  ctaText = "방문예약",
 }: {
   headerSelector?: string;
   registerHref?: string;

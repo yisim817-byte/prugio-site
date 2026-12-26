@@ -1,3 +1,5 @@
+import { Fc } from "@/ark1226/ui";
+import { RESERVE } from "@/ark1226/state";
 import { Shell, SubHero } from "@/components/layout";
 import { BASIS, FLOORS, SIDES, TOTAL, TYPES, UNITS, UNIT_NOTE, VIEW_NOTE, id, range, unitSrc, viewSrc, viewText } from "./data";
 import { AreaTable, FloorPrices, OptionTable, PaymentTable, PlanPair, UnitImg, ViewPic, Zoom } from "./parts";
@@ -15,7 +17,7 @@ export function Officetel() {
       <div className="nx">
         <section className="o-sec o-green"><div className="nx-w">
           <p className="o-en">PRICE</p><h2>타입별 공급금액</h2>
-          <p className="o-lead">총 {TOTAL}실 · 8개 타입 | 지금 계약 가능 · 계약 가능한 호실은 상담 때 안내</p>
+          <p className="o-lead">총 {TOTAL}실 · 8개 타입 | <Fc /> · 계약 가능한 호실은 방문 상담 때 안내<br />{RESERVE}</p>
           <div className="o-price">{TYPES.map((t) => <a key={t.type} href={`#${id(t.type)}`}><b>{t.type}</b><span>{range(t)}</span></a>)}</div>
           <p className="nx-note">{BASIS}</p>
         </div></section>
@@ -26,7 +28,7 @@ export function Officetel() {
               <p className="o-won">{range(t)}</p>
               <PlanFold type={t.type} />
               <div className="o-two"><AreaTable t={t} /><FloorPrices type={t.type} /></div>
-              <a className="nx-btn" href="/visit">방문예약 신청</a>
+              <a className="nx-btn" href="/visit">방문예약</a>
             </article>
           ))}
         </div></section>

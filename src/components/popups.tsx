@@ -14,7 +14,7 @@ const CARDS = [
   },
   {
     src: img("/upload/popup/20260921144204_6313.jpg"),
-    alt: "사전고객 이벤트. 기간 2026.9.30–11.29.",
+    alt: "관심고객 이벤트. 기간 2026.9.30–11.29.",
     href: "/visit",
     label: "전화로 방문예약",
     phone: false,

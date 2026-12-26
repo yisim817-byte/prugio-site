@@ -1,7 +1,7 @@
 /*
  * 청라 푸르지오 애비뉴 상업시설(근린생활시설) 상세 위젯 (cmd)
  * 7개 도메인 공용. 프레임워크 없이 동작하며, 데이터는 같은 폴더의 cm-data.json 을 읽는다.
- * 사용: CMD.mount(element, { base: "/cm/", headerSelector: ".site-header", registerHref: "/register?product=commercial", ctaText: "상담 신청" }) → { destroy() }
+ * 사용: CMD.mount(element, { base: "/cm/", headerSelector: ".site-header", registerHref: "/visit", ctaText: "방문예약" }) → { destroy() }
  *       정적 페이지는 <div data-cmd data-cmd-base="/cm/" data-cmd-header=".header"></div> 만 두면 자동으로 붙는다.
  * 상담 대표번호·tel 링크는 각 사이트가 기존 상수로 넘긴다(위젯 안에 전화번호를 적지 않는다).
  * 데이터 priceMode 가 "range" 면 호실별 금액 대신 억원대(부가세 별도)만 보인다.
@@ -57,8 +57,8 @@
     opts = opts || {};
     var base = opts.base || "/cm/";
     if (base.charAt(base.length - 1) !== "/") base += "/";
-    var registerHref = opts.registerHref || "/register?product=commercial";
-    var ctaText = opts.ctaText || "상담 신청";
+    var registerHref = opts.registerHref || "/visit";
+    var ctaText = opts.ctaText || "방문예약";
     function headerOffset() {
       if (opts.headerSelector) {
         var h = document.querySelector(opts.headerSelector);

@@ -90,7 +90,7 @@ function VisitCard() {
           <path d="M18 16c0-1.6 1.4-1.6 1.4-3.2M23 16c0-1.6 1.4-1.6 1.4-3.2M28 16c0-1.6 1.4-1.6 1.4-3.2" />
         </svg>
         <p className="otp-b103__label">방문 혜택</p>
-        <p className="otp-starbucks__line">전화로 방문고객등록 후 모델하우스 방문 시</p>
+        <p className="otp-starbucks__line">전화로 방문예약 후 모델하우스 방문 시</p>
         <p className="otp-starbucks__coupon">스타벅스 커피 쿠폰 증정</p>
         <p className="otp-starbucks__body">견본주택 방문은 사전 예약제입니다. 대표번호로 전화해 방문고객등록을 해 주세요.</p>
         <a className="otp-b103__cta" href={PROJECT_PHONE_TEL}>전화로 방문고객등록 {PROJECT_PHONE_DISPLAY}</a>

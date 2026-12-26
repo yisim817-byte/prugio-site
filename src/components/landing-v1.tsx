@@ -7,10 +7,11 @@
    · 조각 HTML 은 서버에서 그대로 그려지고(검색 수집 가능), 브라우저에서 /landing-v1/landing-v1.js 가 동작을 붙입니다.
    · CSS 는 이 컴포넌트를 쓰는 라우트의 head.links 에 LANDING_V1_CSS 를 넣어 <head> 에서 읽습니다. */
 import { useEffect, useRef, useState } from "react";
+import { eventRows, fc, type FcKey } from "@/ark1226/state";
 import { aptMode, kstToday } from "@/lib/sales-state";
 import fragment from "@/landing-v1/landing-v1.s2.html?raw";
 
-export const LANDING_V1_VERSION = "20261225c";
+export const LANDING_V1_VERSION = "20261227a";
 export const LANDING_V1_CSS = `/landing-v1/landing-v1.css?v=${LANDING_V1_VERSION}`;
 const LANDING_V1_JS = `/landing-v1/landing-v1.js?v=${LANDING_V1_VERSION}`;
 
@@ -68,7 +69,12 @@ export function landingHtml(src: string, d: string, apt = aptMode(d)): string {
     if (!hit) break;
   }
   out = out.replace(/<[^>]*\bdata-lv1-(?:on|apt)="[^"]*"[^>]*>/g, (tag) => tag.replace(/\s*\blv1-off\b/, ""));
-  const [y, mo, da] = d.split("-");
+  // ARK-1226-FIRSTCOME: 상태 문구 · 행사 줄을 서버에서 채운다(스크립트가 꺼져도 읽힌다). 브라우저에서는 ark1226.js 가 시각에 맞춰 바꾼다.
+  const ev = eventRows();
+  out = out.replace(/(<[^>]*\bdata-fc="(\w+)"[^>]*>)[^<]*/g, (_m, tag: string, k: string) => tag + fc(k as FcKey));
+  out = out.replace(/(<ul[^>]*\bdata-ev-rows="[^>]*>)/, (tag) => tag + ev);
+  if (!ev) out = out.replace('data-ev-wrap=""', 'data-ev-wrap="" hidden');
+  const [y, mo, da] = (d < "2026-12-27" ? "2026-12-27" : d).split("-");
   return out.replace(/(<b id="lv1-stamp">)[^<]*/, `$1${y}.${+mo}.${+da}`);
 }
 
