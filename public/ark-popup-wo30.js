@@ -108,7 +108,7 @@
     if (root) root.remove();
     if (bg) bg.remove();
     document.documentElement.classList.remove("akp-open");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   window.ArkPopupWO30 = { close: close };
 
@@ -191,7 +191,7 @@
       else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); }
     });
     // 열릴 때 초점은 닫기로 옮기되, 마우스·터치 사용자에게 초점 테두리는 보이지 않게 한다.
-    try { closeBtn.focus({ focusVisible: false }); } catch (e) { closeBtn.focus(); }
+    try { closeBtn.focus({ focusVisible: false, preventScroll: true }); } catch (e) { closeBtn.focus(); }
   }
   setTimeout(open, 1200);
 })();
