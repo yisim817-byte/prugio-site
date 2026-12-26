@@ -33,8 +33,6 @@
     return k.toISOString().slice(0, 10);
   }
   var D = today();
-  // 3절 스위치: <html data-apt-all="1"> 이면 아파트 「지금 계약 가능」(src/lib/sales-state.ts 의 APT_ALL_TYPES_NOW 한 곳에서 켠다)
-  var APT = document.documentElement.getAttribute("data-apt-all") === "1" ? "all" : D <= "2026-12-26" ? "fcfs" : "consult";
   var S = document.currentScript || document.querySelector("script[src*='ark-popup-wo30']");
   var STAFF = !!(S && S.getAttribute("data-phone"));
   var TEL = STAFF ? S.getAttribute("data-phone") : "";
@@ -88,6 +86,22 @@
       '<a class="g-go" href="' + o[8] + '">' + (o[8] === "/visit" || o[7] === "전화 방문예약" ? CAL_ICON : "") + o[7] + '</a></div></div></div>'
     );
   }
+  // ARK-1226-MAGIC: 어린이 마술학교. 지난 회차는 다음 날 0시(한국시간)부터 빠지고, 2027-01-17부터 카드를 띄우지 않는다.
+  function magicCard() {
+    var all = [["2027-01-06", "6", "수"], ["2027-01-09", "9", "토"], ["2027-01-13", "13", "수"], ["2027-01-16", "16", "토"]];
+    var left = all.filter(function (d) { return D <= d[0]; });
+    if (!STAFF || !left.length) return;
+    var days = "1." + left.map(function (d) { return d[1]; }).join(" · ");
+    var week = left.map(function (d) { return d[2]; }).join(" · ") + (left.length === all.length ? " 총 " : " 남은 ") + left.length + "회";
+    var STAR = '<path fill="#FFD166" d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z" transform="translate(';
+    var tile = '<svg class="g-art g-art--p" viewBox="0 0 200 128" role="img" aria-label="' + days + ", " + week + '">' +
+      '<rect x="0" y="4" width="200" height="108" rx="10" fill="#3B2F7A"/>' + STAR + '9 12) scale(1.3)"/>' + STAR + '181 13)"/>' +
+      '<text class="g-days" x="100" y="60" text-anchor="middle" fill="#FFD166" font-size="28" font-weight="800" letter-spacing="-.4" style="white-space:nowrap">' + days + '</text>' +
+      '<text x="100" y="86" text-anchor="middle" fill="#fff" class="g-sm" font-size="13" font-weight="700" opacity=".92">' + week + '</text></svg>';
+    card(["magic", "어린이 마술학교", tile, "6~10세 어린이", "회당 40명", "사전예약 필수",
+      ["전화 예약 " + TEL, "일정은 운영사정에 따라 바뀔 수 있습니다"], "&#9742;&#65038; 전화로 사전예약", TELURL]);
+  }
+  magicCard();
   if (STAFF) {
     card(["gift", "커피 쿠폰 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문고객등록 후 방문",
       ["방문고객등록 후 모델하우스 방문 시", "스타벅스 커피 쿠폰 증정"], V_LB, V_GO]);
@@ -95,14 +109,7 @@
     card(["gift", "방문예약 고객 사은품 증정", GIFT_ART, "스타벅스 커피 쿠폰", "이미지컷", "방문고객등록 후 모델하우스 방문",
       ["받으신 문자를 보여주시면 쿠폰 발송", "지급 조건 문의 " + TEL], "방문고객등록", "/visit"]);
   }
-  if (APT === "fcfs") {
-    card(["apt", "아파트 선착순 계약", art("#C3395A", '12.26<tspan font-size="20">(토)</tspan>', "선착순 계약 예정"), "84㎡A · B · C · D · 103㎡A", "일정 · 대상은 사업주체 공지에 따릅니다", "103㎡B는 지금 계약 가능",
-      ["선착순은 참여 고객등록 후 안내", "고객등록은 계약이 아닙니다"], STAFF ? (REG_ON ? "선착순 참여 고객등록" : VISIT_ON ? "방문예약 신청" : V_LB) : "선착순 참여 고객등록", STAFF ? regGo("apt") : "/fcfs"]);
-  } else {
-    // 12.27~ 원장 문구. 스위치(전 타입)일 때는 ②·③ 작은 글자만 「지금 계약 가능」으로 바꾼다.
-    card(["apt", APT === "all" ? "아파트 지금 계약 가능" : "아파트 계약 상담", art("#C3395A", "84 · 103㎡", APT === "all" ? "지금 계약 가능" : "계약 상담", 27), "103㎡B 지금 계약 가능", "", "방문 상담 후 계약",
-      ["타입 · 동 · 호는 방문 상담 때 안내", "공급금액은 입주자모집공고 기준"], V_LB, V_GO]);
-  }
+  // ARK-1226-MAGIC: 아파트 카드(12.26 선착순 / 계약 상담)는 뺐다.
   card(["ot", "오피스텔 지금 계약 가능", art("#32555B", "987실", "전용 105 · 121 · 136㎡"), "청약통장 없이 계약", "만 19세 이상", "방문 상담 후 계약",
     ["타입 · 호실은 방문 상담 때 안내", "3개 동 · 최고 49층"], V_LB, V_GO]);
   card(["cm", "상업시설 관심고객등록", art("#2A2760", "96개 점포", "아크원 43 · 피크원 53"), "청라 아크원 푸르지오 애비뉴", "근린생활시설 1~2층", "지금 계약 가능",
@@ -117,13 +124,15 @@
     card(["ev", "1월 모델하우스 행사", art("rgb(21,66,55)", "1.2 · 1.3", "신년 타로점"), "1.3(일) 경품 추첨", "행사 일정은 예정입니다", "어린이 미술학교",
       ["1.6 · 1.9 · 1.13 · 1.16, 6~10세", "회당 40명, 현장에서 안내"], V_LB, V_GO]);
   }
-  cards.sort(function (a, b) { return (b.indexOf("akp-ot-t") > 0) - (a.indexOf("akp-ot-t") > 0); }); // 오피스텔 먼저
+  // 마술학교 → 오피스텔 → 나머지(커피 쿠폰, 상업시설)
+  function rank(h) { return h.indexOf("akp-magic-t") > 0 ? 0 : h.indexOf("akp-ot-t") > 0 ? 1 : 2; }
+  cards.sort(function (a, b) { return rank(a) - rank(b); });
   if (!cards.length) return;
 
   if (!document.querySelector('link[data-akp-css]')) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/ark-popup-wo30.css?v=20261225c";
+    link.href = "/ark-popup-wo30.css?v=20261226m";
     link.setAttribute("data-akp-css", "1");
     document.head.appendChild(link);
   }
@@ -158,6 +167,7 @@
     root = document.createElement("div");
     root.id = "akp-wo30";
     root.className = "akp";
+    root.setAttribute("data-n", String(cards.length));
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
     root.setAttribute("aria-label", "청라 아크원 푸르지오 안내");
