@@ -1,7 +1,7 @@
 /*
  * 청라 푸르지오 애비뉴 상업시설(근린생활시설) 상세 위젯 (cmd)
  * 7개 도메인 공용. 프레임워크 없이 동작하며, 데이터는 같은 폴더의 cm-data.json 을 읽는다.
- * 사용: CMD.mount(element, { base: "/cm/", headerSelector: ".site-header", registerHref: "/visit", ctaText: "방문예약" }) → { destroy() }
+ * 사용: CMD.mount(element, { base: "/cm/", headerSelector: ".site-header", registerHref: "/register?product=commercial", ctaText: "상담 신청" }) → { destroy() }
  *       정적 페이지는 <div data-cmd data-cmd-base="/cm/" data-cmd-header=".header"></div> 만 두면 자동으로 붙는다.
  * 상담 대표번호·tel 링크는 각 사이트가 기존 상수로 넘긴다(위젯 안에 전화번호를 적지 않는다).
  * 데이터 priceMode 가 "range" 면 호실별 금액 대신 억원대(부가세 별도)만 보인다.
@@ -57,8 +57,8 @@
     opts = opts || {};
     var base = opts.base || "/cm/";
     if (base.charAt(base.length - 1) !== "/") base += "/";
-    var registerHref = opts.registerHref || "/visit";
-    var ctaText = opts.ctaText || "방문예약";
+    var registerHref = opts.registerHref || "/register?product=commercial";
+    var ctaText = opts.ctaText || "상담 신청";
     function headerOffset() {
       if (opts.headerSelector) {
         var h = document.querySelector(opts.headerSelector);
@@ -96,7 +96,7 @@
     var D = null;
     var S = { b: 0, f: "1", no: null };
 
-    getJSON(base + "cm-data.json?v=" + (opts.v || "3"))
+    getJSON(base + "cm-data.json?v=" + (opts.v || "4"))
       .then(function (d) {
         if (!alive) return;
         D = d;
@@ -153,9 +153,9 @@
         '<div class="cmd-tabs" role="tablist" aria-label="블록 선택">' + tabs + "</div>" +
         '<div class="cmd-body" role="tabpanel">' + blockHTML(b) + "</div>" +
         supplyHTML() +
-        '<section class="cmd-notes"><h3 class="cmd-h4">확인해 주세요</h3><ul>' +
+        '<details class="cmd-notes cmd-fold"><summary><h3 class="cmd-h4">확인해 주세요</h3></summary><ul>' +
         D.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") +
-        '</ul><p class="cmd-src">' + esc(D.source) + "</p></section>";
+        '</ul><p class="cmd-src">' + esc(D.source) + "</p></details>";
     }
 
     // 히어로: 리플렛 CG(brand) 가 있으면 이미지형, 없으면 예전 요약형(common 목록)
@@ -179,7 +179,7 @@
         "</div>";
       return (
         '<section class="cmd-hero cmd-hero--img">' +
-        '<figure class="cmd-hero__fig"><img src="' + esc(base + B.img) + '" width="' + B.w + '" height="' + B.h + '" alt="' + esc(B.alt) + '" decoding="async" fetchpriority="high"></figure>' +
+        '<figure class="cmd-hero__fig"><img src="' + esc(base + B.img) + '" width="' + B.w + '" height="' + B.h + '" alt="' + esc(B.alt) + '" loading="lazy" decoding="async"></figure>' +
         '<div class="cmd-hero__txt">' +
         '<p class="cmd-eyebrow">' + esc(B.eyebrow || "COMMERCIAL · " + total + " STORES") + "</p>" +
         (B.kicker ? '<p class="cmd-hero__kicker">' + esc(B.kicker) + "</p>" : "") +
@@ -196,8 +196,8 @@
     function pointsHTML() {
       if (!D.points || !D.points.length) return "";
       return (
-        '<section class="cmd-points" aria-labelledby="cmd-points-h">' +
-        '<h3 id="cmd-points-h" class="cmd-h3">' + esc(D.pointsTitle || "핵심 포인트") + "</h3>" +
+        '<details class="cmd-points cmd-fold"><summary>' +
+        '<h3 id="cmd-points-h" class="cmd-h3">' + esc(D.pointsTitle || "핵심 포인트") + "</h3></summary>" +
         '<ol class="cmd-pts">' +
         D.points
           .map(function (p, i) {
@@ -208,7 +208,7 @@
             );
           })
           .join("") +
-        "</ol></section>"
+        "</ol></details>"
       );
     }
 
@@ -350,23 +350,24 @@
             "<td>" + fx(u.ex) + "<small>" + fx(u.exPy) + "평</small></td>" +
             "<td>" + fx(u.ct) + "<small>" + fx(u.ctPy) + "평</small></td>" +
             (exact()
-              ? '<td class="cmd-num">' + comma(u.net) + '</td><td class="cmd-num">' + comma(u.total) + "</td>"
+              ? '<td class="cmd-num">' + esc(krw(u.net)) + '</td><td class="cmd-num">' + esc(krw(u.total)) + "</td>"
               : "<td>" + bandLabel(band(u.net)) + "</td>") +
             "</tr>"
           );
         })
         .join("");
       return (
-        '<section class="cmd-tablesec"><h4 class="cmd-h4">' + esc(b.short) + " " + S.f + "층 호실별 면적·분양가 <small>(단위: " + (exact() ? "㎡·원" : "㎡, 분양가는 억원대") + ")</small></h4>" +
+        '<details class="cmd-tablesec cmd-fold"' + (S.table ? ' open' : '') + '><summary class="cmd-h4">' + esc(b.short) + " " + S.f + "층 호실별 면적·분양가 <small>(단위: " + (exact() ? "㎡" : "㎡, 분양가는 억원대") + ")</small></summary>" +
         '<div class="cmd-tablewrap"><table class="cmd-table"><thead><tr><th scope="col">호실</th><th scope="col">전용면적</th><th scope="col">계약면적</th>' +
         (exact() ? '<th scope="col">분양가<small>부가세 별도</small></th><th scope="col">합계<small>부가세 포함</small></th>' : '<th scope="col">분양가 구간<small>부가세 별도</small></th>') +
-        "</tr></thead><tbody>" + rows + "</tbody></table></div></section>"
+        "</tr></thead><tbody>" + rows + "</tbody></table></div></details>"
       );
     }
 
     function rerenderBody(keepFocus) {
       var body = el.querySelector(".cmd-body");
       if (!body) return render();
+      var tb = body.querySelector('.cmd-tablesec'); S.table = !!tb && tb.open; // 점포를 골라도 펼친 표를 유지
       body.innerHTML = blockHTML(blk());
       if (keepFocus) {
         var f = body.querySelector(keepFocus);

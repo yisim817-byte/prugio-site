@@ -1,8 +1,9 @@
+import { A2Shell } from "@/a2/shell";
 import { useId, useState, type FormEvent } from "react";
 import { ReserveNotice } from "@/ark1226/ui";
 import { fc } from "@/ark1226/state";
 import { createFileRoute } from "@tanstack/react-router";
-import { Photo, Shell } from "@/components/layout";
+import { Photo } from "@/components/layout";
 import { PLACES, PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
 import { SEO_ORIGIN } from "@/data/seo";
 import { VISIT_CONSENT_VERSION, VISIT_PROCESSOR, VISIT_STORAGE_LABEL, visitMarketingLabel } from "@/data/visit-apply";
@@ -91,7 +92,7 @@ function Page() {
 
 function PhoneVisit() {
   return (
-    <Shell>
+    <A2Shell>
       <article className="vr">
         <header className="vr-hero">
           <div className="ak-wrap">
@@ -220,7 +221,7 @@ function PhoneVisit() {
         </section>
       </article>
       <a className="vr-dock" href={PROJECT_PHONE_TEL}>전화 예약 {PROJECT_PHONE_DISPLAY}</a>
-    </Shell>
+    </A2Shell>
   );
 }
 

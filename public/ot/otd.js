@@ -92,7 +92,8 @@
     var alive = true;
     var D = null;
     var O = null;
-    var S = { t: 0, plan: "basic", g: {}, floor: {}, expand: false, allTypes: false, q: "" };
+    var S = { t: 0, plan: "basic", g: {}, floor: {}, expand: false, allTypes: false, q: "", fold: {} };
+    el.addEventListener("toggle", function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-fold"); if (k) S.fold[k] = e.target.open; }, true);
 
     var hash = (location.hash || "").replace("#", "").toUpperCase();
 
@@ -169,9 +170,9 @@
         '<h2 id="otd-h" class="otd-h2">청라 아크원 푸르지오 오피스텔</h2>' +
         '<p class="otd-lead">총 987실 · 8개 타입 · 전용 105㎡ · 121㎡ · 136㎡ (301·302·303동, 지상 2~49층)</p>' +
         '<ol class="otd-sched">' +
-        '<li><b>계약</b><span data-fc="now">' + (window.ARK1226 ? window.ARK1226.fc("now") : "선착순 분양 중") + '</span><em>청약통장 없이 계약</em></li>' +
-        '<li><b>상담</b><span>방문 상담 후 계약</span><em>계약 가능한 타입 · 호실은 방문 상담 때 안내</em></li>' +
-        '<li><b>방문</b><span>방문예약</span><em>견본주택 방문은 반드시 예약 후</em></li>' +
+        '<li><b>계약</b><span>선착순 분양 중</span><em>청약통장 없이 · 만 19세 이상</em></li>' +
+        '<li><b>상담</b><span>방문 상담 후 계약</span><em>분양받을 수 있는 타입 · 호실은 모델하우스 방문 상담 때 안내</em></li>' +
+        '<li><b>방문</b><span>방문고객등록</span><em>받으신 문자로 입장</em></li>' +
         "</ol>" +
             (D.facts && D.facts.length
               ? '<ul class="otd-facts">' +
@@ -195,15 +196,16 @@
         "</section>" +
         '<div class="otd-tabs-wrap"><div class="otd-tabs" role="tablist" aria-label="오피스텔 타입">' + tabs + "</div></div>" +
         '<section id="otd-panel" class="otd-panel" role="tabpanel" tabindex="-1"></section>' +
+        '<figure class="pic"><img src="/a2/img/ot.webp" alt="청라 아크원 푸르지오 오피스텔 투시도(CG)" width="1100" height="628" loading="lazy" decoding="async"><figcaption>※ 투시도는 CG로 실제와 다를 수 있습니다.</figcaption></figure>' +
         '<section class="otd-sec otd-opts" data-otd-opts aria-labelledby="otd-opts-h">' +
         '<h3 id="otd-opts-h" class="otd-h3">유상옵션 가격표</h3>' +
         '<p class="otd-sub">옵션 가격표를 불러오는 중입니다…</p>' +
         "</section>" +
-        '<section class="otd-sec otd-notes" aria-labelledby="otd-notes-h">' +
-        '<h3 id="otd-notes-h" class="otd-h3">유의사항</h3>' +
+        '<figure class="pic"><img src="/a2/img/persp.webp" alt="청라 아크원 푸르지오 메인 투시도(CG)" width="1200" height="858" loading="lazy" decoding="async"><figcaption>※ 투시도는 CG로 실제와 다를 수 있습니다.</figcaption></figure>' +
+        '<details class="otd-sec otd-notes otd-fold"><summary><h3 id="otd-notes-h" class="otd-h3">유의사항</h3></summary>' +
         "<ul>" + D.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
         '<p class="otd-src">' + esc(D.source) + "</p>" +
-        "</section>";
+        "</details>";
       renderPanel();
     }
 
@@ -261,8 +263,8 @@
         esc(krwShort(t.min)) + " ~ " + esc(krw(t.max)) + "</p>" +
         "</header>" +
         '<div class="otd-grid">' +
-        '<div class="otd-col">' + planHTML(t) + photosHTML(t) + areaHTML(t) + "</div>" +
-        '<div class="otd-col">' + priceHTML(t) + payHTML() + "</div>" +
+        '<div class="otd-col">' + videoHTML(t) + photosHTML(t) + planHTML(t) + "</div>" +
+        '<div class="otd-col">' + priceHTML(t) + areaHTML(t) + payHTML() + "</div>" +
         "</div>";
       if (O) renderOptions();
     }
@@ -272,12 +274,11 @@
         return "<tr><th scope=\"row\">" + esc(l) + "</th><td>" + m2(t.area[i]) + "</td></tr>";
       }).join("");
       return (
-        '<div class="otd-block">' +
-        '<h4 class="otd-h4">면적</h4>' +
+        '<details class="otd-block otd-fold" data-fold="area"' + (S.fold.area ? " open" : "") + '><summary class="otd-h4">면적</summary>' +
         '<table class="otd-table otd-table--area"><caption class="otd-vh">' + esc(t.id) + " 면적표(㎡)</caption>" +
         "<tbody>" + rows + "</tbody></table>" +
         '<p class="otd-note">공급면적 = 전용 + 공용, 계약면적 = 공급 + 기타공용. 단위 ㎡, 공고문 공급대상표 기준.</p>' +
-        "</div>"
+        "</details>"
       );
     }
 
@@ -306,7 +307,7 @@
         '<span class="otd-plan__zoom" aria-hidden="true">크게 보기 ⤢</span>' +
         "</button>" +
         (mode === "basic"
-          ? '<p class="otd-note">평면 속 번호는 유상옵션 위치입니다.</p><ol class="otd-legend">' + legend + "</ol>"
+          ? '<details class="otd-fold" data-fold="legend"' + (S.fold.legend ? " open" : "") + '><summary class="otd-note">평면 속 번호는 유상옵션 위치입니다.</summary><ol class="otd-legend">' + legend + "</ol></details>"
           : '<p class="otd-note">옵션형은 유상옵션을 선택했을 때의 예시입니다. 옵션 내용과 금액은 아래 유상옵션 가격표를 확인해 주세요.</p>') +
         '<p class="otd-note">' + esc(D.planNote) + "</p>" +
         "</div>"
@@ -314,28 +315,35 @@
     }
 
     // 견본주택 유닛 연출 사진(유닛이 설치된 타입만). 사진이 없는 타입은 블록을 그리지 않는다.
+    // ARK-1223 W12: 주소는 a2/videos.json 한 곳에서 온다. 비어 있으면 카드를 그리지 않는다.
+    function videoHTML(t) {
+      var v = t.video;
+      if (!v) return "";
+      return '<a class="vd" href="https://youtu.be/' + esc(v.id) + '" target="_blank" rel="noopener" data-track="video_click"><span class="vd-i"><img src="/a2/yt/' + esc(t.id.toLowerCase()) +
+        '.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></span><b>' + esc(t.id) + ' 3D로 미리 보기</b><small>' + esc(v.len) + ' · 유튜브</small></a>';
+    }
     function photosHTML(t) {
       var ps = t.photos || [];
       if (!ps.length) return "";
       var tiles = ps
-        .map(function (p) {
+        .map(function (p, i) {
           var src = base + "photos/" + p.f;
-          var label = "견본주택 " + t.id + " 유닛 " + p.cap + " 연출 사진";
+          var label = "모델하우스 " + t.id + " 유닛 " + p.cap + " 연출 사진";
           return (
             '<button type="button" class="otd-photo" data-act="zoom" data-kind="photo" data-src="' + esc(src) +
             '" aria-label="' + esc(label) + ' 크게 보기">' +
             '<img src="' + esc(src) + '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(label) +
             '" loading="lazy" decoding="async">' +
-            '<span class="otd-photo__cap">' + esc(p.cap) + "</span>" +
+            '<span class="otd-photo__cap">' + esc(p.cap) + " " + (i + 1) + "/" + ps.length + "</span>" +
             "</button>"
           );
         })
         .join("");
       return (
         '<div class="otd-block">' +
-        '<h4 class="otd-h4">견본주택 ' + esc(t.id) + " 유닛</h4>" +
-        '<div class="otd-photos">' + tiles + "</div>" +
-        '<p class="otd-note">' + esc(D.photoNote || "") + "</p>" +
+        '<h4 class="otd-h4">유닛 사진</h4>' +
+        '<div class="otd-photos" tabindex="0" role="group" aria-label="유닛 사진">' + tiles + "</div>" +
+        '<p class="otd-note">' + "모델하우스 " + esc(t.id) + " 유닛 촬영 · 전시품과 유상옵션이 포함되어 있으며 실제 시공과 다를 수 있습니다" + "</p>" +
         "</div>"
       );
     }
@@ -366,8 +374,8 @@
           return (
             '<tr data-act="floor" data-f="' + r[0] + '" tabindex="0" aria-selected="' + on + '"' + (on ? ' class="is-on"' : "") + ">" +
             '<th scope="row">' + r[0] + "층</th>" +
-            (S.expand ? "<td>" + comma(r[1]) + "</td><td>" + comma(r[2]) + "</td><td>" + comma(r[3]) + "</td>" : "") +
-            "<td><b>" + (S.expand ? comma(r[4]) : esc(krw(r[4]))) + "</b></td></tr>"
+            (S.expand ? "<td>" + krw(r[1]) + "</td><td>" + krw(r[2]) + "</td><td>" + krw(r[3]) + "</td>" : "") +
+            "<td><b>" + esc(krw(r[4])) + "</b></td></tr>"
           );
         })
         .join("");
@@ -409,14 +417,13 @@
         })
         .join("");
       return (
-        '<div class="otd-block otd-pay" aria-live="polite">' +
-        '<h4 class="otd-h4">납부일정</h4>' +
+        '<details class="otd-block otd-pay otd-fold" data-fold="pay"' + (S.fold.pay ? " open" : "") + '><summary class="otd-h4">납부일정</summary>' +
         '<p class="otd-pay__sel"><b>' + esc(t.id) + " · " + esc(g.dong) + " " + r[0] + "층</b> 공급금액 " + esc(krw(tot)) + "</p>" +
         '<div class="otd-bar" aria-hidden="true"><span class="b-dep" style="width:5%"></span><span class="b-mid" style="width:60%"></span><span class="b-bal" style="width:35%"></span></div>' +
         '<p class="otd-legend-bar"><span class="k-dep">계약금 5%</span><span class="k-mid">중도금 60% (6회)</span><span class="k-bal">잔금 35%</span></p>' +
         '<ol class="otd-pay__list">' + items + "</ol>" +
         '<p class="otd-note">계약금 1차는 1,000만원 정액, 2차는 계약금 5%에서 1차를 뺀 금액입니다. 중도금 일자는 예정일로 공정에 따라 바뀔 수 있습니다.</p>' +
-        "</div>"
+        "</details>"
       );
     }
 
@@ -465,16 +472,16 @@
                       ids
                         .map(function (id) {
                           var p = appliesTo(v, id) ? priceOf(v, id) : null;
-                          return "<td>" + (p ? comma(p.total) : v.paid === false ? "무상" : "-") + "</td>";
+                          return "<td>" + (p ? krw(p.total) : v.paid === false ? "무상" : "-") + "</td>";
                         })
                         .join("") +
                       "</tr></tbody></table></div>";
                   } else {
                     var p = priceOf(v, t.id);
                     price = p
-                      ? '<dl class="otd-opt__price"><div><dt>공급금액</dt><dd><b>' + comma(p.total) + "원</b></dd></div>" +
-                        "<div><dt>계약금 10%</dt><dd>" + comma(p.deposit) + "원</dd></div>" +
-                        "<div><dt>잔금 90%</dt><dd>" + comma(p.balance) + "원</dd></div></dl>"
+                      ? '<dl class="otd-opt__price"><div><dt>공급금액</dt><dd><b>' + krw(p.total) + "</b></dd></div>" +
+                        "<div><dt>계약금 10%</dt><dd>" + krw(p.deposit) + "</dd></div>" +
+                        "<div><dt>잔금 90%</dt><dd>" + krw(p.balance) + "</dd></div></dl>"
                       : "";
                   }
                   var remark = v.remark ? '<p class="otd-note">' + esc(v.remark) + "</p>" : "";
@@ -490,13 +497,13 @@
             .join("");
           if (!items) items = '<p class="otd-note">' + esc(t.id) + " 타입에 해당하는 항목이 없습니다.</p>";
           return (
-            '<details class="otd-acc"' + (gi === 0 ? " open" : "") + "><summary>" + esc(g.name) + "</summary>" +
+            '<details class="otd-acc"' + "" + "><summary>" + esc(g.name) + "</summary>" +
             '<div class="otd-acc__body">' + items + "</div></details>"
           );
         })
         .join("");
       var gnotes = (O.generalNotes || []).length
-        ? '<ul class="otd-opt__notes">' + O.generalNotes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>"
+        ? '<details class="otd-mini"><summary>유상옵션 유의사항 ' + O.generalNotes.length + '건</summary><ul class="otd-opt__notes">' + O.generalNotes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></details>"
         : "";
       box.innerHTML =
         '<h3 id="otd-opts-h" class="otd-h3">유상옵션 가격표</h3>' +

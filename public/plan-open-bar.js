@@ -4,6 +4,7 @@
   if (window.__planOpenBar) return;
   window.__planOpenBar = 1;
   if (/\/admin|\/login/i.test(location.pathname)) return;
+  if (document.querySelector("[data-a2-shell]")) return; // 새 화면은 머리의 알림 줄이 같은 일을 한다
   var KEY = "topBar_20261227";
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
   var s = document.currentScript;

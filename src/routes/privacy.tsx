@@ -1,5 +1,6 @@
+import { A2Shell } from "@/a2/shell";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shell, SubHero, pageHead } from "@/components/layout";
+import { SubHero, pageHead } from "@/components/layout";
 import { PROJECT_PHONE_DISPLAY } from "@/data/content";
 import { REGISTER_LABEL } from "@/data/labels";
 import { VISIT_STORAGE_LABEL } from "@/data/visit-apply";
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/privacy")({
 
 function Page() {
   return (
-    <Shell>
+    <A2Shell>
       <SubHero en="PRIVACY" title="개인정보처리방침" crumbs="개인정보처리방침" />
       <article className="ak-wrap ak-page">
         <div className="max-w-3xl space-y-8 text-[15px] leading-7">
@@ -47,6 +48,6 @@ function Page() {
         </p>
         </div>
       </article>
-    </Shell>
+    </A2Shell>
   );
 }

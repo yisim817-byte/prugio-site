@@ -1,0 +1,35 @@
+/* ── 푸르지오.site · 청록 · 가운데 정렬 · 사진과 글을 좌우로 번갈아 ── */
+.hd{background:var(--sand)}
+.nt{background:var(--forest)}
+.hero{align-items:flex-start;padding:8vh 0 0;text-align:center}
+.hero__bg{inset:0}.hero__bg::after{inset:0;background:linear-gradient(rgba(23,50,56,.72),rgba(23,50,56,.12) 62%,rgba(23,50,56,.3))}
+.hero h1{font-weight:400}
+.hero__ch{border-radius:999px;padding:4px 24px;background:rgba(255,255,255,.14)}
+.btn{border-radius:999px}.tabs a,.tabs button{border-radius:999px}.chip{border-radius:999px}
+.sec .lb,.sec .ttl,.sec .ttl+.ld{text-align:center}
+.sec .ttl::after{content:"";display:block;width:36px;height:2px;margin:14px auto 0;background:var(--gold2)}
+.nw-g{display:block;margin:28px 0 0}
+.nw-g li+li{margin-top:20px}
+.nw-g a,.nw-g li:first-child a{display:grid;grid-template-columns:1fr;aspect-ratio:auto;height:auto;padding:0 0 18px;background:var(--sand);color:var(--ink)}
+.sec--s .nw-g a{background:#fff}
+.nw-m{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--forest)}.nw-m::after{content:none}
+.nw-g small{position:static;grid-row:2;justify-self:start;margin:16px 18px 6px;border-radius:999px;padding:3px 12px}
+.nw-g b,.nw-g li:first-child b{padding:0 18px;color:var(--green);font-size:24px}.nw-g em,.nw-g li:first-child em{padding:0 18px;font-size:16px}
+.nw-g .is-plan svg{height:100%}.nw-g .is-plan a{outline:0}
+.bd b{color:var(--green)}
+@media (min-width:768px){.hero h1{font-size:60px}
+.nw-g a,.nw-g li:first-child a{grid-template-columns:1.2fr 1fr;grid-template-rows:1fr auto auto 1fr;padding:0;min-height:360px}
+.nw-m{grid-row:1/-1;aspect-ratio:auto;min-height:360px}.nw-g small{grid-column:2;grid-row:1;align-self:end;margin:0 40px 12px}.nw-g b,.nw-g li:first-child b{grid-column:2;grid-row:2;padding:0 40px;font-size:32px}.nw-g em,.nw-g li:first-child em{grid-column:2;grid-row:3;padding:4px 40px 0;font-size:18px}
+.nw-g li:nth-child(even) a{grid-template-columns:1fr 1.2fr}.nw-g li:nth-child(even) .nw-m{grid-column:2}.nw-g li:nth-child(even) :is(small,b,em){grid-column:1}
+.sec:nth-of-type(even) .two>div:first-child{order:2}.sec .two .lb,.sec .two .ttl{text-align:left}.sec .two .ttl::after{margin-inline:0}}
+:root{--a2-bg:#F4F8F7}
+.a2-form .vr{background:transparent}.a2-form .vr :is(h1,h2){color:var(--green)}
+.a2-form .vr-hero{text-align:center}.a2-form .vr-hero .vr-actions{justify-content:center}
+.a2-form .vr :is(.vr-form,.vr-card,.vr-benefit,.vr-steps li){border-color:var(--line);border-radius:14px;background:#fff}
+.a2-form .vr-cta,.a2-form .vr-form button[type=submit]{border-radius:999px}
+.a2-form .vr-table thead th{background:var(--green)}.a2-form .vr-band{background:var(--forest)}
+.a2-form .vr-kicker,.a2-form .vr :is(.vr-steps span){color:var(--gold)}
+.a2-form .vr-cta--line{border-color:var(--green)!important;color:var(--green)!important}
+.a2-form .vr-map{max-width:760px;margin-inline:auto;border-radius:14px}
+.a2-form .vr-hero :is(p,.vr-lead){margin-inline:auto}
+.a2-form .oe{background:transparent}

@@ -1,7 +1,7 @@
+import { A2Shell } from "@/a2/shell";
 import { Link, Outlet, createFileRoute, useRouterState } from "@tanstack/react-router";
 import { EventList } from "@/ark1226/ui";
 import { RESERVE } from "@/ark1226/state";
-import { Shell } from "@/components/layout";
 import { PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
 import { SEO_ORIGIN } from "@/data/seo";
 
@@ -31,9 +31,9 @@ function EventGate() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   if (pathname !== "/event" && pathname !== "/event/") return <Outlet />;
   return (
-    <Shell>
+    <A2Shell>
       <EventArticle />
-    </Shell>
+    </A2Shell>
   );
 }
 

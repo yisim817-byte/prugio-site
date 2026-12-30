@@ -1,0 +1,17 @@
+/* ── 직원 사이트 공통 추가 ── */
+.player{width:min(1080px,calc(100vw - 24px));max-width:none;padding:0;border:0;background:#111;color:#fff}
+.player::backdrop{background:rgba(0,0,0,.72)}
+.player__h{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 6px 0 16px}
+.player__h button{min-width:64px;min-height:44px;border:0;background:none;color:#fff;font-weight:700}
+.player video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:74dvh;background:#000}
+.player p{padding:10px 16px 14px;font-size:13px;color:#ddd}
+.nd figcaption b{color:var(--ink);font-size:16px}
+.one{max-width:640px;margin-inline:auto}
+/* 접수 · 약관 · 행사 화면(React): 폼 항목과 동작은 그대로, 색과 너비만 맞춘다 */
+.a2-form{min-height:100vh;background:var(--a2-bg,#fff)}
+.a2-top{display:contents}
+.a2-form .ak-btn--primary,.a2-form .rd-btn-green,.a2-form .vr-cta:not(.vr-cta--line),.a2-form .vr-form button[type=submit],.a2-form .vr__form button[type=submit],.a2-form .oe-btn--gold,.a2-form .oe-btn--solid{border-color:var(--a2-btn,var(--green))!important;background:var(--a2-btn,var(--green))!important;color:var(--a2-btn-t,#fff)!important}
+.a2-form .vr-hero,.a2-form .rd{background:transparent}
+.a2-form .oe-hero{background:var(--forest,#032B20)}
+.a2-form :is(input[type=radio],input[type=checkbox]){accent-color:var(--green)}
+.a2-form .vr-dock{display:none}
